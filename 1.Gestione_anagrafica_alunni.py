@@ -1,13 +1,22 @@
 from datetime import datetime, timedelta
 import json
-
-def creazione_numero_matricola():
-    '''Serve a creare un numero matricola in modo progressivo'''
-
-
+import os
 
 # Dizionario alunni in cui verranno inserite tutte le info, verrà convertito in fil JSON
 alunni = {}
+
+# Salvo la lista alunni in un file JSON
+with open ('alunni.json', 'w') as filejson:
+    json.dump(alunni, filejson, indent= 4)
+
+
+def genera_numero_matricola (alunni):
+    '''Serve a creare un numero matricola in modo progressivo'''
+    numero_progressivo = len(alunni) + 1
+    numero_matricola = f"{numero_progressivo:03d}"
+    matricola = "MAT2025" + numero_matricola
+    return matricola
+
 
 # Faccio partire un ciclo infinito, che si interrompe con n
 while True:
@@ -29,12 +38,13 @@ while True:
         nome = input("Nome: ")
         cognome = input("Cognome: ")
         email = input("Email: ")
-        num_mat = creazione_numero_matricola()
-        print(f"Numero matricola: {num_mat}")
+        matricola = genera_numero_matricola(alunni)
+        print(f"Matricola: {matricola}")
 
-        alunni[nome, cognome] = {"Nome" : nome,
-                                "Cognome": cognome,
-                                "Email" : email}
+        alunni[matricola] = {"Nome" : nome,
+                            "Cognome": cognome,
+                             "Email" : email,
+                             "Matricola" : matricola}
         
 # Azione b = Visualizza alunni
     if azione == "b":
@@ -61,7 +71,7 @@ while True:
         if info_modifica == "cognome":
             nuovo_cognome = input("Inserisca il nuovo cognome: ")
         if info_modifica == "email":
-            nuova_email = input("Inserisca nuova email: ")
+            nuova_email = input("Inserisca la nuova email: ")
 
 # Azione d = Elimina alunno
     if azione == "d":
@@ -74,3 +84,4 @@ while True:
             del alunni[eliminare]
         if sicuro == "no":
             pass
+        
