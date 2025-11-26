@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 import json
 import os
 
-# Dizionario alunni in cui verranno inserite tutte le info, verrà convertito in fil JSON
+# Dizionario alunni in cui verranno inserite tutte le info, verrà convertito in file JSON
 alunni = {}
 
 # Imposto l'ora e il giorno corrente 
@@ -17,7 +17,8 @@ def genera_numero_matricola (alunni):
 
 
 def dizionario_senza_parentesi(diz, livello=0):
-    '''Funzione prettamente estetica: serve per non fare vedere le parentesi a terminale quando viene stampato il dizionario'''
+    '''Funzione prettamente estetica: serve per non fare vedere 
+    le parentesi a terminale quando viene stampato il dizionario'''
     risultato = ""
     indent = "  " * livello  # per indentare a seconda del livello di annidamento
     for chiave, valore in diz.items():
@@ -31,6 +32,16 @@ def dizionario_senza_parentesi(diz, livello=0):
 
 # Faccio partire un ciclo infinito, che si interrompe con n
 while True:
+
+# Sistema di persistenza dati:
+# Controllo se esiste un file JSON con i dati degli alunni, se si legge il file e riprende quei dati
+    if os.path.exists('alunni.json') and os.path.getsize('alunni.json') > 0:
+        with open ('alunni.json', "r") as filejson:
+            alunni = json.load(filejson)
+# Se non esiste, creo un dizionario vuoto
+    else:
+        alunni = {}
+        
 # Menù iniziale
     print("╔═══════════════════════════════════════════════════════════════╗")
     print("║          SISTEMA DI TRACCIAMENTO ALUNNI - ITS                 ║")
@@ -58,11 +69,16 @@ while True:
         print(f"✅ Alunno '{nome} {cognome}' inserito con successo!")
         print(f"📆 Data creazione: {ora_di_oggi}")
 
+# Creo un dizionario annidato con tutte le info degli alunni inseriti
         alunni[matricola] = {"Nome" : nome,
                             "Cognome": cognome,
                              "Email" : email,
                              "Matricola" : matricola,
-                             "Data creazione" : {ora_di_oggi}}
+                             "Data creazione" : ora_di_oggi}
+        
+# Aggiungo gli alunni in un file JSON
+        with open ("alunni.json", "w") as filejson:
+            json.dump(alunni, filejson, indent=4, ensure_ascii=False)
         
 # Azione b = Visualizza alunni
     if azione == "b":
@@ -77,9 +93,10 @@ while True:
         print("║                        MODIFICA  ALUNNI                       ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        print(alunni)
-        nome_modifica = input("Che studente desidera modificare?\n(Inserisca esclusivamente il numero matricola del alunno)\n")
-        print(alunni[nome_modifica])
+        print(dizionario_senza_parentesi(alunni))
+        nome_modifica = input("Che studente desidera modificare?\n" 
+                              "(Inserisca esclusivamente il numero matricola del alunno)\n")
+        print(dizionario_senza_parentesi(alunni[nome_modifica]))
 
         info_modifica = input("Quale informazione desidera modificare?\n").lower()
 
@@ -101,7 +118,8 @@ while True:
         print("║                        ELIMINA  ALUNNI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        eliminare = input("Quale alunno desidera eliminare?\n(Inserisca esclusivamente il numero matricola del alunno)\n")
+        eliminare = input("Quale alunno desidera eliminare?\n"
+                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
         del alunni[eliminare]
         print(f"✅ Alunno {eliminare} eliminato correttamente!")
         
