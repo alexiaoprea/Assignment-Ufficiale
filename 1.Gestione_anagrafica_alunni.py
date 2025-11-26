@@ -41,7 +41,7 @@ while True:
 # Se non esiste, creo un dizionario vuoto
     else:
         alunni = {}
-        
+
 # Menù iniziale
     print("╔═══════════════════════════════════════════════════════════════╗")
     print("║          SISTEMA DI TRACCIAMENTO ALUNNI - ITS                 ║")
@@ -69,7 +69,7 @@ while True:
         print(f"✅ Alunno '{nome} {cognome}' inserito con successo!")
         print(f"📆 Data creazione: {ora_di_oggi}")
 
-# Creo un dizionario annidato con tutte le info degli alunni inseriti
+# Creo un dizionario annidato con tutte le info degli alunni
         alunni[matricola] = {"Nome" : nome,
                             "Cognome": cognome,
                              "Email" : email,
@@ -104,13 +104,22 @@ while True:
             nuovo_nome = input("Inserisca il nuovo nome: ")
             alunni[nome_modifica]["Nome"] = nuovo_nome
 
+            with open ("alunni.json", "w") as filejson:
+                json.dump(alunni, filejson, indent=4)
+
         if info_modifica == "cognome":
             nuovo_cognome = input("Inserisca il nuovo cognome: ")
             alunni[nome_modifica]["Cognome"] = nuovo_cognome
 
+            with open ("alunni.json", "w") as filejson:
+                json.dump(alunni, filejson, indent=4)
+
         if info_modifica == "email":
             nuova_email = input("Inserisca la nuova email: ")
             alunni[nome_modifica]["Email"] = nuova_email
+
+            with open ("alunni.json", "w") as filejson:
+                json.dump(alunni, filejson, indent=4)
 
 # Azione d = Elimina alunno
     if azione == "d":
@@ -121,6 +130,10 @@ while True:
         eliminare = input("Quale alunno desidera eliminare?\n"
                           "(Inserisca esclusivamente il numero matricola del alunno)\n")
         del alunni[eliminare]
+
+        with open ("alunni.json", "w") as filejson:
+                json.dump(alunni, filejson, indent=4)
+                
         print(f"✅ Alunno {eliminare} eliminato correttamente!")
         
         

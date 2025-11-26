@@ -2,14 +2,14 @@
     "MAT2025001": {
         "Nome": "Mario",
         "Cognome": "Rossi",
-        "Email": "aaaa",
+        "Email": "mario.rossi@its.com",
         "Matricola": "MAT2025001",
         "Data creazione": "26-11-2025 15:30:15"
     },
     "MAT2025002": {
         "Nome": "Luigi",
         "Cognome": "Verdi",
-        "Email": "bbbb",
+        "Email": "luigi.verdi@its.com",
         "Matricola": "MAT2025002",
         "Data creazione": "26-11-2025 15:30:28"
     }
