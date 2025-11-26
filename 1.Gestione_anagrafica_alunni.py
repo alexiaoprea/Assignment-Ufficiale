@@ -5,6 +5,9 @@ import os
 # Dizionario alunni in cui verranno inserite tutte le info, verrà convertito in file JSON
 alunni = {}
 
+# Dizionario per i compiti
+lista_compiti = {}
+
 # Imposto l'ora e il giorno corrente 
 ora_di_oggi = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
 
@@ -15,6 +18,12 @@ def genera_numero_matricola (alunni):
     matricola = "MAT2025" + numero_matricola
     return matricola
 
+def genera_numero_task (lista_compiti):
+    '''Serve a creare un numero matricola in modo progressivo'''
+    numero_progressivo = len(lista_compiti) + 1
+    numero_task = f"{numero_progressivo:03d}"
+    task = "TASK" + numero_task
+    return task
 
 def dizionario_senza_parentesi(diz, livello=0):
     '''Funzione prettamente estetica: serve per non fare vedere 
@@ -49,7 +58,17 @@ while True:
     print("║ a. Inserisci un nuovo alunno\n" \
     "║ b. Visualizza alunni registrati\n" \
     "║ c. Modifica dati alunno\n" \
-    "║ d. Elimina alunno")
+    "║ d. Elimina alunno\n" \
+    "║ e. Assegna compito a studente\n" \
+    "║ f. Registra valutazione\n" \
+    "║ g. Visualizza compiti di uno studente\n" \
+    "║ h. Visualizza statistiche alunno\n" \
+    "║ i. Ranking alunni per media voti\n" \
+    "║ j. Report compiti non completati\n" \
+    "║ k. Salva dati (backup)\n" \
+    "║ l. Carica dati\n" \
+    "║ m. Visualizza menù\n" \
+    "║ n. Esci")
 
 # Chiedo al utente che comando vuole eseguire
     azione = input("  Digiti un comando: ").lower()
@@ -133,7 +152,10 @@ while True:
 
         with open ("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
-                
+
         print(f"✅ Alunno {eliminare} eliminato correttamente!")
         
-        
+    if azione == "e":
+        print("╔═══════════════════════════════════════════════════════════════╗")
+        print("║                        ASSEGNA COMPITI                        ║")
+        print("╚═══════════════════════════════════════════════════════════════╝")
