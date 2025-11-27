@@ -9,7 +9,18 @@ alunni = {}
 lista_compiti = {}
 
 # Imposto l'ora e il giorno corrente 
-ora_di_oggi = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+def timestamp ():
+   '''Serve a salvare la data e l'ora esatta'''
+   now = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+   return now
+
+def pulisci_schermo():
+    '''Serve a pulire lo schermo a terminale'''
+    if os.name == "nt":
+        os.system("cls")
+    else:
+        os.system("clear")
+
 
 def genera_numero_matricola (alunni):
     '''Serve a creare un numero matricola in modo progressivo'''
@@ -19,7 +30,7 @@ def genera_numero_matricola (alunni):
     return matricola
 
 def genera_numero_task (lista_compiti):
-    '''Serve a creare un numero matricola in modo progressivo'''
+    '''Serve a creare un numero task in modo progressivo'''
     numero_progressivo = len(lista_compiti) + 1
     numero_task = f"{numero_progressivo:03d}"
     task = "TASK" + numero_task
@@ -41,7 +52,6 @@ def dizionario_senza_parentesi(diz, livello=0):
 
 # Faccio partire un ciclo infinito, che si interrompe con n
 while True:
-
 # Sistema di persistenza dati:
 # Controllo se esiste un file JSON con i dati degli alunni, se si legge il file e riprende quei dati
     if os.path.exists('alunni.json') and os.path.getsize('alunni.json') > 0:
@@ -72,6 +82,7 @@ while True:
 
 # Chiedo al utente che comando vuole eseguire
     azione = input("  Digiti un comando: ").lower()
+    pulisci_schermo()
 
 # Azione a = Inserisci alunno
     if azione == "a":
@@ -86,18 +97,19 @@ while True:
         print(f"Matricola: {matricola}")
 
         print(f"✅ Alunno '{nome} {cognome}' inserito con successo!")
-        print(f"📆 Data creazione: {ora_di_oggi}")
+        print(f"📆 Data creazione: {timestamp()}")
 
 # Creo un dizionario annidato con tutte le info degli alunni
         alunni[matricola] = {"Nome" : nome,
                             "Cognome": cognome,
                              "Email" : email,
                              "Matricola" : matricola,
-                             "Data creazione" : ora_di_oggi}
+                             "Data creazione" : timestamp(),
+                             "Ultima modifica" : timestamp()}
         
 # Aggiungo gli alunni in un file JSON
         with open ("alunni.json", "w") as filejson:
-            json.dump(alunni, filejson, indent=4, ensure_ascii=False)
+            json.dump(alunni, filejson, indent=4)
         
 # Azione b = Visualizza alunni
     if azione == "b":
@@ -122,6 +134,7 @@ while True:
         if info_modifica == "nome":
             nuovo_nome = input("Inserisca il nuovo nome: ")
             alunni[nome_modifica]["Nome"] = nuovo_nome
+            alunni[nome_modifica] ["Ultima modifica"] = timestamp()
 
             with open ("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
@@ -129,6 +142,7 @@ while True:
         if info_modifica == "cognome":
             nuovo_cognome = input("Inserisca il nuovo cognome: ")
             alunni[nome_modifica]["Cognome"] = nuovo_cognome
+            alunni[nome_modifica] ["Ultima modifica"] = timestamp()
 
             with open ("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
@@ -136,6 +150,7 @@ while True:
         if info_modifica == "email":
             nuova_email = input("Inserisca la nuova email: ")
             alunni[nome_modifica]["Email"] = nuova_email
+            alunni[nome_modifica] ["Ultima modifica"] = timestamp()
 
             with open ("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
@@ -159,3 +174,8 @@ while True:
         print("╔═══════════════════════════════════════════════════════════════╗")
         print("║                        ASSEGNA COMPITI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
+
+        studente = input("A che alunno desidera assegnare il compito?\n")
+        descrizione = input("Descrizione del compito: \n")
+        
+        
