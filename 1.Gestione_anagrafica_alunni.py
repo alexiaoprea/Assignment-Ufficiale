@@ -6,7 +6,7 @@ import os
 alunni = {}
 
 # Dizionario per i compiti
-lista_compiti = {}
+compiti = {}
 
 # Imposto l'ora e il giorno corrente 
 def timestamp ():
@@ -60,6 +60,13 @@ while True:
 # Se non esiste, creo un dizionario vuoto
     else:
         alunni = {}
+
+#Controllo se esiste un file JSON con la lista delle task assegnate  
+    if os.path.exists('compiti.json'):
+        with open ('compiti.json', "r") as filejson:
+            compiti = json.load(filejson)
+    else:
+        compiti = {}
 
 # Menù iniziale
     print("╔═══════════════════════════════════════════════════════════════╗")
@@ -175,7 +182,20 @@ while True:
         print("║                        ASSEGNA COMPITI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        studente = input("A che alunno desidera assegnare il compito?\n")
-        descrizione = input("Descrizione del compito: \n")
+        studente = input("A che alunno desidera assegnare il compito?\n"
+                         "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
+        descrizione = input("Descrizione del compito:\n")
+        task = genera_numero_task()
+
+        compiti[task] = {"ID" : task,
+                        "Descrizione": descrizione,
+                        "Matricola" : studente,
+                        "Stato" : "assegnato",
+                        "Data assegnazione" : timestamp(),
+                        "Voto" : "" ,}
         
+    if azione == "f":
+        print("╔═══════════════════════════════════════════════════════════════╗")
+        print("║                     REGISTRA  VALUTAZIONE                     ║")
+        print("╚═══════════════════════════════════════════════════════════════╝")
