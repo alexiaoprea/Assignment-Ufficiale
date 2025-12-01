@@ -1,0 +1,18 @@
+{
+    "TASK001": {
+        "ID": "TASK001",
+        "Descrizione": "Verifica Matematica",
+        "Matricola": "MAT2025002",
+        "Stato": "Registrato",
+        "Data assegnazione": "01-12-2025 21:24:13",
+        "Voto": "8"
+    },
+    "TASK002": {
+        "ID": "TASK002",
+        "Descrizione": "Verifica Italiano",
+        "Matricola": "MAT2025001",
+        "Stato": "Assegnato",
+        "Data assegnazione": "01-12-2025 21:56:47",
+        "Voto": "Nessun voto inserito"
+    }
+}
