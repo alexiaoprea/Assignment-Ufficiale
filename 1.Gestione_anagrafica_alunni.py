@@ -123,8 +123,16 @@ while True:
         print("╔═══════════════════════════════════════════════════════════════╗")
         print("║                       VISUALIZZA ALUNNI                       ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
+
+        domanda = input("Vuole visualizzare tutti gli alunni presenti nel registro o vuole visualizzarne uno in particolare?\n"
+                        "Digiti 'Tutti' per visualizzarli tutti o inserisca il numero matricola di un singolo studente\n")
         
-        print(dizionario_senza_parentesi(alunni))
+        if domanda == "Tutti" or domanda == "tutti":
+            print(dizionario_senza_parentesi(alunni))
+
+        if domanda in alunni:
+            print(dizionario_senza_parentesi(alunni[domanda]))
+
 
 # Azione c = Modifica alunni
     if azione == "c":
@@ -171,6 +179,12 @@ while True:
 
         eliminare = input("Quale alunno desidera eliminare?\n"
                           "(Inserisca esclusivamente il numero matricola del alunno)\n")
+        
+# Salvo gli alunni eliminati in un file backup JSON
+        with open ("alunni_eliminati_backup.json", "a") as filejson:
+                alunno_eliminato = {eliminare: alunni[eliminare]}
+                json.dump(alunno_eliminato, filejson, indent=4)
+
         del alunni[eliminare]
 
         with open ("alunni.json", "w") as filejson:
@@ -187,6 +201,7 @@ while True:
                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
         descrizione = input("Descrizione del compito:\n")
+
         task = genera_numero_task(compiti)
 
         compiti[task] = {"ID" : task,
@@ -208,31 +223,39 @@ while True:
 
         studente = input("Di che studente vuole registrare il voto?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
-        
+
+# Controllo se 'studente' è all'interno del mio dizionario alunni       
+        if studente not in alunni:
+            print("❌ Matricola insistente, inserire un numero Matricola valido")
+        else:
 # Cerco se nel dizionario compiti c'è una chiave "Matricola" a cui corrisponde la mia strg studente
-        cerca_studente = [compito for compito in compiti.values() if compito["Matricola"] == studente ]
+            cerca_studente = [compito for compito in compiti.values() if compito["Matricola"] == studente ]
 
 # Se c'è una corrispondenza quindi cerca_studente = True
-        if cerca_studente:
+            if cerca_studente:
 # Stampo ogni compito trovato
-            for compito in cerca_studente:
-                print(f"{dizionario_senza_parentesi(compito)}")
-        else: print("Nessun compito trovato per questa matricola!")
+                for compito in cerca_studente:
+                    print(f"{dizionario_senza_parentesi(compito)}")
 
-        domanda = input ("Di quale compito vuole registrare il voto?\n"
-                         "Inserisca esclusivamente il numero task del compito\n")
-        
-        print(dizionario_senza_parentesi(compiti[domanda]))
+                domanda = input ("Di quale compito vuole registrare il voto?\n"
+                            "Inserisca esclusivamente il numero task del compito\n")
+                    
+                print(dizionario_senza_parentesi(compiti[domanda]))
 
-        nuovo_voto = input("Inserisca la valutazione:\n")
+                nuovo_voto = input("Inserisca la valutazione:\n")
 
 # Salvo il nuovo voto nel dizionario e cambio lo stato da "assegnato" a "registrato"
-        compiti[domanda]["Voto"] = nuovo_voto
-        compiti[domanda] ["Stato"] = "Registrato"
+                compiti[domanda]["Voto"] = nuovo_voto
+                compiti[domanda] ["Stato"] = "Registrato"
 
 # Salvo le modifiche nel file JSON
-        with open ("compiti.json", "w") as filejson:
-            json.dump(compiti, filejson, indent=4)
+                with open ("compiti.json", "w") as filejson:
+                    json.dump(compiti, filejson, indent=4)
+                
+                print(f"✅ Valutazione inserita con successo!")
+
+            else: 
+                print("❌ Nessun compito trovato per questa Matricola!")
 
     if azione == "g":
         print("╔═══════════════════════════════════════════════════════════════╗")
@@ -242,9 +265,14 @@ while True:
         studente = input("Di che studente vuole visualizzare i compiti?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
-        cerca_studente = [compito for compito in compiti.values() if compito["Matricola"] == studente ]
+        if studente not in alunni:
+            print("❌ Matricola insistente, inserire un numero Matricola valido")
 
-        if cerca_studente:
-            for compito in cerca_studente:
-                print(f"{dizionario_senza_parentesi(compito)}")
-        else: print("Nessun compito trovato per questa matricola!")
+        else:
+            cerca_studente = [compito for compito in compiti.values() if compito["Matricola"] == studente ]
+
+            if cerca_studente:
+                for compito in cerca_studente:
+                    print(f"{dizionario_senza_parentesi(compito)}")
+            else: 
+                print("❌ Nessun compito trovato per questa Matricola!")

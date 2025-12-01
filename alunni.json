@@ -13,5 +13,13 @@
         "Email": "luigi.verdi@its.com",
         "Matricola": "MAT2025002",
         "Data creazione": "26-11-2025 15:30:28"
+    },
+    "MAT2025003": {
+        "Nome": "Marco",
+        "Cognome": "Blu",
+        "Email": "marco.blu@its.com",
+        "Matricola": "MAT2025003",
+        "Data creazione": "01-12-2025 23:28:04",
+        "Ultima modifica": "01-12-2025 23:28:04"
     }
 }
