@@ -50,6 +50,14 @@ def dizionario_senza_parentesi(diz, livello=0):
             risultato += f"{indent}{chiave}: {valore}\n"
     return risultato
 
+def media_voti (matricola):
+    '''Funzione per calcolare la media'''
+    compiti_studente = [compiti for compiti in compiti.values() if compiti["Matricola"]== matricola and 
+                        compiti ["Stato"]== "Registrato"]
+    
+    voti = [float(compiti["Voto"]) for compiti in compiti_studente]
+    return sum(voti) / len(voti)
+
 # Faccio partire un ciclo infinito, che si interrompe con n
 while True:
 # Sistema di persistenza dati:
@@ -222,6 +230,8 @@ while True:
 
         with open ("alunni.json", "w") as filejson:
             json.dump(alunni, filejson, indent=4)
+        
+        print(f"✅ {descrizione} assegnato con successo a {alunni[studente]["Nome"]} {alunni[studente]["Cognome"]}")
 
 # Azione f = Registra voti      
     if azione == "f":
@@ -253,10 +263,11 @@ while True:
                 nuovo_voto = input("Inserisca la valutazione:\n")
 
 # Salvo il nuovo voto nel dizionario e cambio lo stato da "assegnato" a "registrato"
+# Con l'aggiunta del voto il compito diventa "completato" e quindi i compiti assegnati si azzerano
                 compiti[domanda]["Voto"] = nuovo_voto
                 compiti[domanda] ["Stato"] = "Registrato"
                 alunni[studente] ["Compiti completati"] +=1
-                alunni[studente] ["Compiti assegnati"] = 0
+                alunni[studente] ["Compiti assegnati"] -=1
 # Salvo le modifiche nel file JSON
                 with open ("compiti.json", "w") as filejson:
                     json.dump(compiti, filejson, indent=4)
@@ -299,9 +310,15 @@ while True:
         studente = input("Di che studente vuole visualizzare le statistiche?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
-       # if studente not in alunni:
-        #    print("❌ Matricola insistente, inserire un numero Matricola valido")
+        if studente not in alunni:
+            print("❌ Matricola insistente, inserire un numero Matricola valido")
 
-        #if studente in alunni:
+        if studente in alunni:
+            media = media_voti(studente)
+            print(f"La media dei voti è: {media}")
+            print(f"Compiti assegnati: {alunni[studente]["Compiti assegnati"]}")
+            print(f"Compiti completati: {alunni[studente]["Compiti completati"]}")
+
+
 
         

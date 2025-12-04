@@ -1,0 +1,66 @@
+{
+    "TASK001": {
+        "ID": "TASK001",
+        "Descrizione": "Verifica mate",
+        "Matricola": "MAT2025001",
+        "Stato": "Registrato",
+        "Data assegnazione": "04-12-2025 15:16:33",
+        "Voto": "8"
+    },
+    "TASK002": {
+        "ID": "TASK002",
+        "Descrizione": "Verifica ita",
+        "Matricola": "MAT2025001",
+        "Stato": "Registrato",
+        "Data assegnazione": "04-12-2025 15:16:50",
+        "Voto": "6"
+    },
+    "TASK003": {
+        "ID": "TASK003",
+        "Descrizione": "Verifica Sto",
+        "Matricola": "MAT2025001",
+        "Stato": "Registrato",
+        "Data assegnazione": "04-12-2025 15:18:58",
+        "Voto": "8"
+    },
+    "TASK004": {
+        "ID": "TASK004",
+        "Descrizione": "Verifica Geo",
+        "Matricola": "MAT2025001",
+        "Stato": "Registrato",
+        "Data assegnazione": "04-12-2025 15:19:10",
+        "Voto": "4"
+    },
+    "TASK005": {
+        "ID": "TASK005",
+        "Descrizione": "Verifica Mate",
+        "Matricola": "MAT2025003",
+        "Stato": "Assegnato",
+        "Data assegnazione": "04-12-2025 15:26:55",
+        "Voto": "Nessun voto inserito"
+    },
+    "TASK006": {
+        "ID": "TASK006",
+        "Descrizione": "Verifica Ita",
+        "Matricola": "MAT2025003",
+        "Stato": "Assegnato",
+        "Data assegnazione": "04-12-2025 15:27:22",
+        "Voto": "Nessun voto inserito"
+    },
+    "TASK007": {
+        "ID": "TASK007",
+        "Descrizione": "Verifica Storia",
+        "Matricola": "MAT2025003",
+        "Stato": "Assegnato",
+        "Data assegnazione": "04-12-2025 15:28:18",
+        "Voto": "Nessun voto inserito"
+    },
+    "TASK008": {
+        "ID": "TASK008",
+        "Descrizione": "Verifica Storia",
+        "Matricola": "MAT2025003",
+        "Stato": "Assegnato",
+        "Data assegnazione": "04-12-2025 15:29:25",
+        "Voto": "Nessun voto inserito"
+    }
+}

@@ -5,14 +5,18 @@
         "Email": "mario.rossi@its.com",
         "Matricola": "MAT2025001",
         "Data creazione": "26-11-2025 15:30:15",
-        "Ultima modifica": "27-11-2025 19:25:20"
+        "Ultima modifica": "27-11-2025 19:25:20",
+        "Compiti assegnati": 0,
+        "Compiti completati": 4
     },
     "MAT2025002": {
         "Nome": "Luigi",
         "Cognome": "Verdi",
         "Email": "luigi.verdi@its.com",
         "Matricola": "MAT2025002",
-        "Data creazione": "26-11-2025 15:30:28"
+        "Data creazione": "26-11-2025 15:30:28",
+        "Compiti assegnati": 0,
+        "Compiti completati": 0
     },
     "MAT2025003": {
         "Nome": "Marco",
@@ -20,7 +24,9 @@
         "Email": "marco.blu@its.com",
         "Matricola": "MAT2025003",
         "Data creazione": "01-12-2025 23:28:04",
-        "Ultima modifica": "01-12-2025 23:28:04"
+        "Ultima modifica": "01-12-2025 23:28:04",
+        "Compiti assegnati": 4,
+        "Compiti completati": 0
     },
     "MAT2025004": {
         "Nome": "Gio",
