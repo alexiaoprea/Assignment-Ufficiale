@@ -112,7 +112,9 @@ while True:
                              "Email" : email,
                              "Matricola" : matricola,
                              "Data creazione" : timestamp(),
-                             "Ultima modifica" : timestamp()}
+                             "Ultima modifica" : timestamp(),
+                             "Compiti assegnati" : 0,
+                             "Compiti completati" : 0}
         
 # Aggiungo gli alunni in un file JSON
         with open ("alunni.json", "w") as filejson:
@@ -141,6 +143,7 @@ while True:
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         print(dizionario_senza_parentesi(alunni))
+
         nome_modifica = input("Che studente desidera modificare?\n" 
                               "(Inserisca esclusivamente il numero matricola del alunno)\n")
         print(dizionario_senza_parentesi(alunni[nome_modifica]))
@@ -203,17 +206,22 @@ while True:
         descrizione = input("Descrizione del compito:\n")
 
         task = genera_numero_task(compiti)
+        
+        alunni[studente] ["Compiti assegnati"] += 1
 
         compiti[task] = {"ID" : task,
                         "Descrizione": descrizione,
                         "Matricola" : studente,
                         "Stato" : "Assegnato",
                         "Data assegnazione" : timestamp(),
-                        "Voto" : "Nessun voto inserito" ,}
+                        "Voto" : "Nessun voto inserito"}
         
 # Aggiungo i compiti a un file JSON
         with open ("compiti.json", "w") as filejson:
             json.dump(compiti, filejson, indent=4)
+
+        with open ("alunni.json", "w") as filejson:
+            json.dump(alunni, filejson, indent=4)
 
 # Azione f = Registra voti      
     if azione == "f":
@@ -223,7 +231,7 @@ while True:
 
         studente = input("Di che studente vuole registrare il voto?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
-
+        
 # Controllo se 'studente' è all'interno del mio dizionario alunni       
         if studente not in alunni:
             print("❌ Matricola insistente, inserire un numero Matricola valido")
@@ -232,7 +240,7 @@ while True:
             cerca_studente = [compito for compito in compiti.values() if compito["Matricola"] == studente ]
 
 # Se c'è una corrispondenza quindi cerca_studente = True
-            if cerca_studente:
+        if cerca_studente:
 # Stampo ogni compito trovato
                 for compito in cerca_studente:
                     print(f"{dizionario_senza_parentesi(compito)}")
@@ -247,16 +255,21 @@ while True:
 # Salvo il nuovo voto nel dizionario e cambio lo stato da "assegnato" a "registrato"
                 compiti[domanda]["Voto"] = nuovo_voto
                 compiti[domanda] ["Stato"] = "Registrato"
-
+                alunni[studente] ["Compiti completati"] +=1
+                alunni[studente] ["Compiti assegnati"] = 0
 # Salvo le modifiche nel file JSON
                 with open ("compiti.json", "w") as filejson:
                     json.dump(compiti, filejson, indent=4)
+
+                with open ("alunni.json", "w") as filejson:
+                    json.dump(alunni, filejson, indent=4)
                 
                 print(f"✅ Valutazione inserita con successo!")
 
-            else: 
-                print("❌ Nessun compito trovato per questa Matricola!")
+        else: 
+            print("❌ Nessun compito trovato per questa Matricola!")
 
+# Azione g = visualizza compiti
     if azione == "g":
         print("╔═══════════════════════════════════════════════════════════════╗")
         print("║                     VISUALIZZA COMPITI                        ║")
@@ -276,3 +289,19 @@ while True:
                     print(f"{dizionario_senza_parentesi(compito)}")
             else: 
                 print("❌ Nessun compito trovato per questa Matricola!")
+
+# Azione h = Visualizza statistiche
+    if azione == "h":
+        print("╔═══════════════════════════════════════════════════════════════╗")
+        print("║                   VISUALIZZA STATISTICHE                      ║")
+        print("╚═══════════════════════════════════════════════════════════════╝")
+
+        studente = input("Di che studente vuole visualizzare le statistiche?\n"
+                         "(Inserisca esclusivamente il numero matricola del alunno)\n")
+        
+       # if studente not in alunni:
+        #    print("❌ Matricola insistente, inserire un numero Matricola valido")
+
+        #if studente in alunni:
+
+        

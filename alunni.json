@@ -21,5 +21,15 @@
         "Matricola": "MAT2025003",
         "Data creazione": "01-12-2025 23:28:04",
         "Ultima modifica": "01-12-2025 23:28:04"
+    },
+    "MAT2025004": {
+        "Nome": "Gio",
+        "Cognome": "Viola",
+        "Email": "gio.viola@its.com",
+        "Matricola": "MAT2025004",
+        "Data creazione": "03-12-2025 22:29:13",
+        "Ultima modifica": "03-12-2025 22:29:13",
+        "Compiti assegnati": 0,
+        "Compiti completati": 1
     }
 }
