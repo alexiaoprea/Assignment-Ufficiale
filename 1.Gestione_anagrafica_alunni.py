@@ -51,13 +51,36 @@ def dizionario_senza_parentesi(diz, livello=0):
     return risultato
 
 def media_voti (matricola):
-    '''Funzione per calcolare la media'''
-    compiti_studente = [compiti for compiti in compiti.values() if compiti["Matricola"]== matricola and 
+    '''Funzione per filtrare i compiti del dizionario "compiti" tramite 
+    il numero Matricola e calcolare la media dei voti'''
+    compiti_studente = [compiti for compiti in compiti.values() if compiti["Matricola"] == matricola and 
                         compiti ["Stato"]== "Registrato"]
     
     voti = [float(compiti["Voto"]) for compiti in compiti_studente]
     return sum(voti) / len(voti)
 
+def voto_max_min(matricola):
+    '''Funzione per filtrare i compiti del dizionario "compiti" tramite 
+    il numero Matricola e calcolare numero massimo e minimo'''
+    voto = [float(compiti["Voto"]) for compiti in compiti.values() if compiti ["Matricola"] == matricola and
+            compiti["Stato"] == "Registrato"]
+    
+    return max(voto), min(voto)
+
+def progressione_voti(matricola):
+    '''Funzione per ordinare i voti assegnati in ordine cronologico'''
+    compiti_crono = [(compiti["Data assegnazione"], float(compiti["Voto"]), compiti["ID"])
+                      for compiti in compiti.values() if compiti ["Matricola"] == matricola and
+            compiti["Stato"] == "Registrato"]
+    
+    compiti_crono.sort(key=lambda x: x[0])
+
+    print("Voto\t\tTask\t\tData")
+    print("-"* 48)
+    for data, voto, task in compiti_crono:
+        print(f"{voto:4.1f}\t\t{task}\t\t{data[:16]}")
+
+    return 
 # Faccio partire un ciclo infinito, che si interrompe con n
 while True:
 # Sistema di persistenza dati:
@@ -263,11 +286,12 @@ while True:
                 nuovo_voto = input("Inserisca la valutazione:\n")
 
 # Salvo il nuovo voto nel dizionario e cambio lo stato da "assegnato" a "registrato"
-# Con l'aggiunta del voto il compito diventa "completato" e quindi i compiti assegnati si azzerano
+# Con l'aggiunta del voto il compito diventa "completato" e quindi i compiti assegnati diminuiscono di 1
                 compiti[domanda]["Voto"] = nuovo_voto
                 compiti[domanda] ["Stato"] = "Registrato"
                 alunni[studente] ["Compiti completati"] +=1
-                alunni[studente] ["Compiti assegnati"] -=1
+# I compiti però diminuiscono fino a 0, in modo da non avere -1 ecc
+                alunni[studente] ["Compiti assegnati"] = max(0, alunni[studente].get("Compiti assegnati", 0) - 1)
 # Salvo le modifiche nel file JSON
                 with open ("compiti.json", "w") as filejson:
                     json.dump(compiti, filejson, indent=4)
@@ -313,12 +337,28 @@ while True:
         if studente not in alunni:
             print("❌ Matricola insistente, inserire un numero Matricola valido")
 
-        if studente in alunni:
-            media = media_voti(studente)
-            print(f"La media dei voti è: {media}")
+        else:
+# Gestione errore ZeroDivisionError
+            try:
+                media = media_voti(studente)
+                print(f"La media dei voti è: {media}")
+            except ZeroDivisionError:
+                print(f"⚠️ Nessun voto ancora registrato, impossibile calcolare la media")
+
             print(f"Compiti assegnati: {alunni[studente]["Compiti assegnati"]}")
             print(f"Compiti completati: {alunni[studente]["Compiti completati"]}")
+# Gestione errore ValueError
+            try:
+                voto_max, voto_min = voto_max_min(studente)
+                print(f"Il voto massimo è: {voto_max}")
+                print(f"Il voto minimo è: {voto_min}")
+            except ValueError:
+                print(f"⚠️ Nessun voto ancora registrato, impossibile calcolare voto massimo e voto minimo")
 
+            print(f"Progressione voti nel tempo:\n")
+            progressione = progressione_voti(studente)
+            
+            
 
 
         
