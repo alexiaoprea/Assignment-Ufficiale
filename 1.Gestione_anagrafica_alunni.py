@@ -120,6 +120,7 @@ while True:
 
 # Chiedo al utente che comando vuole eseguire
     azione = input("  Digiti un comando: ").lower()
+
     pulisci_schermo()
 
 # Azione a = Inserisci alunno
@@ -357,8 +358,56 @@ while True:
 
             print(f"Progressione voti nel tempo:\n")
             progressione = progressione_voti(studente)
+
+# Azione j = salvataggio backup
+    if azione == "j":
+        print("╔═══════════════════════════════════════════════════════════════╗")
+        print("║                       SALVATAGGIO BACKUP                      ║")
+        print("╚═══════════════════════════════════════════════════════════════╝")
+
+        domanda = input("Desideri fare il backup del file studenti, del file compiti o di entrambi?\n").lower()
+
+        if domanda == "studenti" or "solo file studenti" or "file studenti" or "solo studenti":
+            if not os.path.isdir("Salvataggi backup"):
+                os.makedirs("Salvataggi Backup")
+
+                print ("Cartella 'Salvataggi Backup' creata con successo")
+
+            percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
+
+            with open (percorso_backup_alunni, "w") as filejson:
+                json.dump(alunni, filejson, indent=4)  
+
+                print(f"'alunni_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
+
+        if domanda == "compiti" or "solo file compiti" or "file compiti" or "solo compiti":
+            if not os.path.isdir("Salvataggi backup"):
+                os.makedirs("Salvataggi Backup")
+
+            percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" )       
+
+            with open (percorso_backup_compiti, "w") as filejson:
+                json.dump(compiti, filejson, indent=4)
+
+                print(f"'compiti_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
+        
+        if domanda == "tutti" or "entrambi":
+            if not os.path.isdir("Salvataggi backup"):
+                os.makedirs("Salvataggi Backup")
             
+            percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
+
+            with open (percorso_backup_alunni, "w") as filejson:
+                    json.dump(alunni, filejson, indent=4)
+
+            percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" )       
+
+            with open (percorso_backup_compiti, "w") as filejson:
+                    json.dump(compiti, filejson, indent=4)
             
+            print(f"'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'")
+
+
 
 
         
