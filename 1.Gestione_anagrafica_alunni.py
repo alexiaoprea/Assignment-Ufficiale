@@ -119,7 +119,7 @@ while True:
     "║ n. Esci")
 
 # Chiedo al utente che comando vuole eseguire
-    azione = input("  Digiti un comando: ").lower()
+    azione = input("  🗿 Digiti un comando: ").lower()
 
     pulisci_schermo()
 
@@ -129,11 +129,11 @@ while True:
         print("║                    INSERISCI NUOVO ALUNNO                     ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        nome = input("Nome: ")
-        cognome = input("Cognome: ")
-        email = input("Email: ")
+        nome = input("✍️ Nome: ")
+        cognome = input("👉 Cognome: ")
+        email = input("✌️ Email: ")
         matricola = genera_numero_matricola(alunni)
-        print(f"Matricola: {matricola}")
+        print(f"📈 Matricola: {matricola}")
 
         print(f"✅ Alunno '{nome} {cognome}' inserito con successo!")
         print(f"📆 Data creazione: {timestamp()}")
@@ -158,7 +158,7 @@ while True:
         print("║                       VISUALIZZA ALUNNI                       ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        domanda = input("Vuole visualizzare tutti gli alunni presenti nel registro o vuole visualizzarne uno in particolare?\n"
+        domanda = input("🔎 Vuole visualizzare tutti gli alunni presenti nel registro o vuole visualizzarne uno in particolare?\n"
                         "Digiti 'Tutti' per visualizzarli tutti o inserisca il numero matricola di un singolo studente\n")
         
         if domanda == "Tutti" or domanda == "tutti":
@@ -176,14 +176,14 @@ while True:
 
         print(dizionario_senza_parentesi(alunni))
 
-        nome_modifica = input("Che studente desidera modificare?\n" 
+        nome_modifica = input("👀 Che studente desidera modificare?\n" 
                               "(Inserisca esclusivamente il numero matricola del alunno)\n")
         print(dizionario_senza_parentesi(alunni[nome_modifica]))
 
-        info_modifica = input("Quale informazione desidera modificare?\n").lower()
+        info_modifica = input("ℹ️ Quale informazione desidera modificare?\n").lower()
 
         if info_modifica == "nome":
-            nuovo_nome = input("Inserisca il nuovo nome: ")
+            nuovo_nome = input("✍️ Inserisca il nuovo nome: ")
             alunni[nome_modifica]["Nome"] = nuovo_nome
             alunni[nome_modifica] ["Ultima modifica"] = timestamp()
 
@@ -191,7 +191,7 @@ while True:
                 json.dump(alunni, filejson, indent=4)
 
         if info_modifica == "cognome":
-            nuovo_cognome = input("Inserisca il nuovo cognome: ")
+            nuovo_cognome = input("👉 Inserisca il nuovo cognome: ")
             alunni[nome_modifica]["Cognome"] = nuovo_cognome
             alunni[nome_modifica] ["Ultima modifica"] = timestamp()
 
@@ -199,7 +199,7 @@ while True:
                 json.dump(alunni, filejson, indent=4)
 
         if info_modifica == "email":
-            nuova_email = input("Inserisca la nuova email: ")
+            nuova_email = input("✌️ Inserisca la nuova email: ")
             alunni[nome_modifica]["Email"] = nuova_email
             alunni[nome_modifica] ["Ultima modifica"] = timestamp()
 
@@ -212,7 +212,7 @@ while True:
         print("║                        ELIMINA  ALUNNI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        eliminare = input("Quale alunno desidera eliminare?\n"
+        eliminare = input("🙅‍♂️ Quale alunno desidera eliminare?\n"
                           "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
 # Salvo gli alunni eliminati in un file backup JSON
@@ -232,10 +232,10 @@ while True:
         print("║                        ASSEGNA COMPITI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        studente = input("A che alunno desidera assegnare il compito?\n"
+        studente = input("🧑‍🏫 A che alunno desidera assegnare il compito?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
-        descrizione = input("Descrizione del compito:\n")
+        descrizione = input("📑 Descrizione del compito:\n")
 
         task = genera_numero_task(compiti)
         
@@ -263,7 +263,7 @@ while True:
         print("║                     REGISTRA  VALUTAZIONE                     ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        studente = input("Di che studente vuole registrare il voto?\n"
+        studente = input("👩‍🏫 Di che studente vuole registrare il voto?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
 # Controllo se 'studente' è all'interno del mio dizionario alunni       
@@ -279,12 +279,12 @@ while True:
                 for compito in cerca_studente:
                     print(f"{dizionario_senza_parentesi(compito)}")
 
-                domanda = input ("Di quale compito vuole registrare il voto?\n"
+                domanda = input ("📚 Di quale compito vuole registrare il voto?\n"
                             "Inserisca esclusivamente il numero task del compito\n")
                     
                 print(dizionario_senza_parentesi(compiti[domanda]))
 
-                nuovo_voto = input("Inserisca la valutazione:\n")
+                nuovo_voto = input("📊 Inserisca la valutazione:\n")
 
 # Salvo il nuovo voto nel dizionario e cambio lo stato da "assegnato" a "registrato"
 # Con l'aggiunta del voto il compito diventa "completato" e quindi i compiti assegnati diminuiscono di 1
@@ -311,7 +311,7 @@ while True:
         print("║                     VISUALIZZA COMPITI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
         
-        studente = input("Di che studente vuole visualizzare i compiti?\n"
+        studente = input("🙇‍♂️ Di che studente vuole visualizzare i compiti?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
         if studente not in alunni:
@@ -332,7 +332,7 @@ while True:
         print("║                   VISUALIZZA STATISTICHE                      ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        studente = input("Di che studente vuole visualizzare le statistiche?\n"
+        studente = input("🙍‍♀️ Di che studente vuole visualizzare le statistiche?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
         if studente not in alunni:
@@ -342,21 +342,21 @@ while True:
 # Gestione errore ZeroDivisionError
             try:
                 media = media_voti(studente)
-                print(f"La media dei voti è: {media}")
+                print(f"📊 La media dei voti è: {media}")
             except ZeroDivisionError:
                 print(f"⚠️ Nessun voto ancora registrato, impossibile calcolare la media")
 
-            print(f"Compiti assegnati: {alunni[studente]["Compiti assegnati"]}")
-            print(f"Compiti completati: {alunni[studente]["Compiti completati"]}")
+            print(f"📖 Compiti assegnati: {alunni[studente]["Compiti assegnati"]}")
+            print(f"📄 Compiti completati: {alunni[studente]["Compiti completati"]}")
 # Gestione errore ValueError
             try:
                 voto_max, voto_min = voto_max_min(studente)
-                print(f"Il voto massimo è: {voto_max}")
-                print(f"Il voto minimo è: {voto_min}")
+                print(f"📈 Il voto massimo è: {voto_max}")
+                print(f"📉 Il voto minimo è: {voto_min}")
             except ValueError:
                 print(f"⚠️ Nessun voto ancora registrato, impossibile calcolare voto massimo e voto minimo")
 
-            print(f"Progressione voti nel tempo:\n")
+            print(f"😮‍💨 Progressione voti nel tempo:\n")
             progressione = progressione_voti(studente)
 
 # Azione j = salvataggio backup
@@ -365,20 +365,24 @@ while True:
         print("║                       SALVATAGGIO BACKUP                      ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        domanda = input("Desideri fare il backup del file studenti, del file compiti o di entrambi?\n").lower()
+        domanda = input("🪄 Desideri fare il backup del file studenti, del file compiti o di entrambi?\n").lower()
 
         if domanda == "studenti" or "solo file studenti" or "file studenti" or "solo studenti":
+
+# Controllo se c'è una cartella nominata 'Salvataggi Backup', se non esiste la creo
             if not os.path.isdir("Salvataggi backup"):
                 os.makedirs("Salvataggi Backup")
 
-                print ("Cartella 'Salvataggi Backup' creata con successo")
+                print ("📁 Cartella 'Salvataggi Backup' creata con successo")
 
+# Creo il percorso dove andrò a inserire i salvataggi backup del file JSON
+# Nel nome del file verrà aggiunta anche la data in cui viene salvato il file
             percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
 
             with open (percorso_backup_alunni, "w") as filejson:
                 json.dump(alunni, filejson, indent=4)  
 
-                print(f"'alunni_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
+                print(f"🤗 'alunni_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
 
         if domanda == "compiti" or "solo file compiti" or "file compiti" or "solo compiti":
             if not os.path.isdir("Salvataggi backup"):
@@ -389,7 +393,7 @@ while True:
             with open (percorso_backup_compiti, "w") as filejson:
                 json.dump(compiti, filejson, indent=4)
 
-                print(f"'compiti_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
+                print(f"🤗 'compiti_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
         
         if domanda == "tutti" or "entrambi":
             if not os.path.isdir("Salvataggi backup"):
@@ -405,7 +409,50 @@ while True:
             with open (percorso_backup_compiti, "w") as filejson:
                     json.dump(compiti, filejson, indent=4)
             
-            print(f"'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'")
+            print(f"🤗 'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'")
+
+# Azione l = carica dati  
+    if azione == "l":
+        print("╔═══════════════════════════════════════════════════════════════╗")
+        print("║                          CARICA  DATI                         ║")
+        print("╚═══════════════════════════════════════════════════════════════╝")
+
+# Azione m = visualizza menù
+
+
+
+# Azione n = esci
+    if azione == "n":
+        print("╔═══════════════════════════════════════════════════════════════╗")
+        print("║                            ESCI                               ║")
+        print("╚═══════════════════════════════════════════════════════════════╝")
+
+        domanda = input("🪄 Desidera salvare i dati prima di uscire?\n").lower()
+
+        if domanda == "si":
+            if not os.path.isdir("Salvataggi backup"):
+                os.makedirs("Salvataggi Backup")
+
+            percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
+
+            with open (percorso_backup_alunni, "w") as filejson:
+                    json.dump(alunni, filejson, indent=4)
+
+            percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" )       
+
+            with open (percorso_backup_compiti, "w") as filejson:
+                    json.dump(compiti, filejson, indent=4)
+            
+            print(f"✅ 'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'")
+            print("👋 Grazie per aver usato il gestionale!")
+            break
+
+        if domanda == "no":
+            print("👋 Grazie per aver usato il gestionale!")
+            break
+
+
+
 
 
 
