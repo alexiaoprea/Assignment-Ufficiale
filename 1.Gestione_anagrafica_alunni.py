@@ -359,55 +359,58 @@ while True:
             print(f"😮‍💨 Progressione voti nel tempo:\n")
             progressione = progressione_voti(studente)
 
-# Azione j = salvataggio backup
-    if azione == "j":
+# Azione k = salvataggio backup
+    if azione == "k":
         print("╔═══════════════════════════════════════════════════════════════╗")
         print("║                       SALVATAGGIO BACKUP                      ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        domanda = input("🪄 Desideri fare il backup del file studenti, del file compiti o di entrambi?\n").lower()
+        domanda = input("🪄 Desideri fare il backup del file alunni, del file compiti o di entrambi?\n").lower()
 
-        if domanda == "studenti" or "solo file studenti" or "file studenti" or "solo studenti":
+        if "alunni" in domanda:
 
 # Controllo se c'è una cartella nominata 'Salvataggi Backup', se non esiste la creo
             if not os.path.isdir("Salvataggi backup"):
                 os.makedirs("Salvataggi Backup")
-
                 print ("📁 Cartella 'Salvataggi Backup' creata con successo")
-
+                
 # Creo il percorso dove andrò a inserire i salvataggi backup del file JSON
-# Nel nome del file verrà aggiunta anche la data in cui viene salvato il file
+# Nel nome del file verrà aggiunta anche la data in cui viene salvato il file       
             percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
-
+            
             with open (percorso_backup_alunni, "w") as filejson:
                 json.dump(alunni, filejson, indent=4)  
 
-                print(f"🤗 'alunni_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
+            print(f"🤗 'alunni_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
 
-        if domanda == "compiti" or "solo file compiti" or "file compiti" or "solo compiti":
+        if "compiti" in domanda:
+
             if not os.path.isdir("Salvataggi backup"):
                 os.makedirs("Salvataggi Backup")
+                print ("📁 Cartella 'Salvataggi Backup' creata con successo")
+
+            percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" )       
+            
+            with open (percorso_backup_compiti, "w") as filejson:
+                json.dump(compiti, filejson, indent=4)
+
+            print(f"🤗 'compiti_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
+        
+        if "entrambi" in domanda or "tutti" in domanda:
+
+            if not os.path.isdir("Salvataggi backup"):
+                os.makedirs("Salvataggi Backup")
+                print ("📁 Cartella 'Salvataggi Backup' creata con successo")
+            
+            percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
+
+            with open (percorso_backup_alunni, "w") as filejson:
+                json.dump(alunni, filejson, indent=4)
 
             percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" )       
 
             with open (percorso_backup_compiti, "w") as filejson:
                 json.dump(compiti, filejson, indent=4)
-
-                print(f"🤗 'compiti_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
-        
-        if domanda == "tutti" or "entrambi":
-            if not os.path.isdir("Salvataggi backup"):
-                os.makedirs("Salvataggi Backup")
-            
-            percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
-
-            with open (percorso_backup_alunni, "w") as filejson:
-                    json.dump(alunni, filejson, indent=4)
-
-            percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" )       
-
-            with open (percorso_backup_compiti, "w") as filejson:
-                    json.dump(compiti, filejson, indent=4)
             
             print(f"🤗 'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'")
 
@@ -417,9 +420,41 @@ while True:
         print("║                          CARICA  DATI                         ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
+# Controllo se esiste la cartella da cui caricare i dati
+        if not os.path.isdir("Salvataggi backup"):
+            print("☹️ Non ci sono dati da caricare")
+            continue
+        
+        if os.path.isdir("Salvataggi Backup"):
+            print("📁 File trovati nella cartella:\n")
+
+# Stampo i nomi dei file presenti nella cartella backup
+            for file in os.listdir("Salvataggi Backup"):
+                print(f"☝️ File trovato: {file}")
+
+        domanda = input("📃 Di quale file desideri caricare i dati?\n")
+
+        if domanda in os.listdir("Salvataggi Backup"):
+            file_da_caricare = os.path.join("Salvataggi Backup", domanda)
+
+            with open (file_da_caricare, "r") as filejson:
+                dati_caricati = json.load(filejson)
+
+
+            if "alunni" in domanda.lower():
+                with open ("alunni.json", "w") as filejson:
+                    json.dump(dati_caricati, filejson, indent=4)
+                print(f"✅ Dati_dati_caricati caricati correttamente da: {domanda}")
+                
+            if "compiti" in domanda.lower():
+                with open ("compiti.json", "w") as filejson:
+                    json.dump(dati_caricati, filejson, indent=4)
+                print(f"✅ Dati caricati correttamente da: {domanda}")
+
 # Azione m = visualizza menù
-
-
+    if azione == "m":
+        continue
+    
 
 # Azione n = esci
     if azione == "n":

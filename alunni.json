@@ -37,5 +37,15 @@
         "Ultima modifica": "03-12-2025 22:29:13",
         "Compiti assegnati": 0,
         "Compiti completati": 0
+    },
+    "MAT2025005": {
+        "Nome": "Filippo",
+        "Cognome": "Grigio",
+        "Email": "filippo.grigio@its.com",
+        "Matricola": "MAT2025005",
+        "Data creazione": "13-12-2025 20:31:12",
+        "Ultima modifica": "13-12-2025 22:15:56",
+        "Compiti assegnati": 0,
+        "Compiti completati": 0
     }
 }
