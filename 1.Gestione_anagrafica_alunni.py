@@ -1,6 +1,10 @@
 from datetime import datetime, timedelta
 import json
 import os
+from colorama import init, Fore, Back, Style
+
+# per far funzionare la libreria colorama
+init()
 
 # Dizionario alunni in cui verranno inserite tutte le info, verrà convertito in file JSON
 alunni = {}
@@ -100,23 +104,25 @@ while True:
         compiti = {}
 
 # Menù iniziale
-    print("╔═══════════════════════════════════════════════════════════════╗")
-    print("║          SISTEMA DI TRACCIAMENTO ALUNNI - ITS                 ║")
-    print("╚═══════════════════════════════════════════════════════════════╝")
-    print("║ a. Inserisci un nuovo alunno\n" \
-    "║ b. Visualizza alunni registrati\n" \
-    "║ c. Modifica dati alunno\n" \
-    "║ d. Elimina alunno\n" \
-    "║ e. Assegna compito a studente\n" \
-    "║ f. Registra valutazione\n" \
-    "║ g. Visualizza compiti di uno studente\n" \
-    "║ h. Visualizza statistiche alunno\n" \
-    "║ i. Ranking alunni per media voti\n" \
-    "║ j. Report compiti non completati\n" \
-    "║ k. Salva dati (backup)\n" \
-    "║ l. Carica dati\n" \
-    "║ m. Visualizza menù\n" \
-    "║ n. Esci")
+    print(
+    "╔═══════════════════════════════════════════════════════════════╗\n"
+    "║          SISTEMA DI TRACCIAMENTO ALUNNI - ITS                 ║\n"
+    "╠═══════════════════════════════════════════════════════════════╣\n"
+    "║ a. Inserisci un nuovo alunno\t\t\t\t\t║\n" \
+    "║ b. Visualizza alunni registrati\t\t\t\t║\n" \
+    "║ c. Modifica dati alunno\t\t\t\t\t║\n" \
+    "║ d. Elimina alunno\t\t\t\t\t\t║\n" \
+    "║ e. Assegna compito a studente\t\t\t\t\t║\n" \
+    "║ f. Registra valutazione\t\t\t\t\t║\n" \
+    "║ g. Visualizza compiti di uno studente\t\t\t\t║\n" \
+    "║ h. Visualizza statistiche alunno\t\t\t\t║\n" \
+    "║ i. Ranking alunni per media voti\t\t\t\t║\n" \
+    "║ j. Report compiti non completati\t\t\t\t║\n" \
+    "║ k. Salva dati (backup)\t\t\t\t\t║\n" \
+    "║ l. Carica dati\t\t\t\t\t\t║\n" \
+    "║ m. Visualizza menù\t\t\t\t\t\t║\n" \
+    "║ n. Esci\t\t\t\t\t\t\t║\n"
+    "╚═══════════════════════════════════════════════════════════════╝")
 
 # Chiedo al utente che comando vuole eseguire
     azione = input("  🗿 Digiti un comando: ").lower()
@@ -129,11 +135,11 @@ while True:
         print("║                    INSERISCI NUOVO ALUNNO                     ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        nome = input("✍️ Nome: ")
+        nome = input(Fore.BLUE + "✍️  Nome: " + Style.RESET_ALL)
         cognome = input("👉 Cognome: ")
-        email = input("✌️ Email: ")
+        email = input(Fore.BLUE + "✌️  Email: ")
         matricola = genera_numero_matricola(alunni)
-        print(f"📈 Matricola: {matricola}")
+        print(Fore.BLUE + f"📈 Matricola: {matricola}")
 
         print(f"✅ Alunno '{nome} {cognome}' inserito con successo!")
         print(f"📆 Data creazione: {timestamp()}")
@@ -212,7 +218,7 @@ while True:
         print("║                        ELIMINA  ALUNNI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        eliminare = input("🙅‍♂️ Quale alunno desidera eliminare?\n"
+        eliminare = input("🙅 Quale alunno desidera eliminare?\n"
                           "(Inserisca esclusivamente il numero matricola del alunno)\n")
         
 # Salvo gli alunni eliminati in un file backup JSON
@@ -440,12 +446,13 @@ while True:
             with open (file_da_caricare, "r") as filejson:
                 dati_caricati = json.load(filejson)
 
-
+# Se in 'domanda' è presente la dicitura 'alunni', carico il file e aggiorno il proprio dizionario
             if "alunni" in domanda.lower():
                 with open ("alunni.json", "w") as filejson:
                     json.dump(dati_caricati, filejson, indent=4)
                 print(f"✅ Dati_dati_caricati caricati correttamente da: {domanda}")
-                
+
+# Se in 'domanda' è presente la dicitura 'compiti', carico il file e aggiorno il proprio dizionario
             if "compiti" in domanda.lower():
                 with open ("compiti.json", "w") as filejson:
                     json.dump(dati_caricati, filejson, indent=4)
