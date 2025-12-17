@@ -117,22 +117,22 @@ while True:
 # Menù iniziale
     print(
     "╔═══════════════════════════════════════════════════════════════╗\n"
-    "║          SISTEMA DI TRACCIAMENTO ALUNNI - ITS                 ║\n"
+    "║"+ Fore.LIGHTBLUE_EX +"          SISTEMA DI TRACCIAMENTO ALUNNI - ITS                 "+Style.RESET_ALL+"║\n"
     "╠═══════════════════════════════════════════════════════════════╣\n"
-    "║ a. Inserisci un nuovo alunno\t\t\t\t\t║\n" \
-    "║ b. Visualizza alunni registrati\t\t\t\t║\n" \
-    "║ c. Modifica dati alunno\t\t\t\t\t║\n" \
-    "║ d. Elimina alunno\t\t\t\t\t\t║\n" \
-    "║ e. Assegna compito a studente\t\t\t\t\t║\n" \
-    "║ f. Registra valutazione\t\t\t\t\t║\n" \
-    "║ g. Visualizza compiti di uno studente\t\t\t\t║\n" \
-    "║ h. Visualizza statistiche alunno\t\t\t\t║\n" \
-    "║ i. Ranking alunni per media voti\t\t\t\t║\n" \
-    "║ j. Report compiti non completati\t\t\t\t║\n" \
-    "║ k. Salva dati (backup)\t\t\t\t\t║\n" \
-    "║ l. Carica dati\t\t\t\t\t\t║\n" \
-    "║ m. Visualizza menù\t\t\t\t\t\t║\n" \
-    "║ n. Esci\t\t\t\t\t\t\t║\n"
+    "║"+Fore.BLUE+" a. Inserisci un nuovo alunno\t\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" b. Visualizza alunni registrati\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" c. Modifica dati alunno\t\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" d. Elimina alunno\t\t\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" e. Assegna compito a studente\t\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" f. Registra valutazione\t\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" g. Visualizza compiti di uno studente\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" h. Visualizza statistiche alunno\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" i. Ranking alunni per media voti\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" j. Report compiti non completati\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" k. Salva dati (backup)\t\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" l. Carica dati\t\t\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" m. Visualizza menù\t\t\t\t\t\t"+Style.RESET_ALL+"║\n" \
+    "║"+Fore.BLUE+" n. Esci\t\t\t\t\t\t\t"+Style.RESET_ALL+"║\n"
     "╚═══════════════════════════════════════════════════════════════╝")
 
 # Chiedo al utente che comando vuole eseguire
@@ -143,12 +143,18 @@ while True:
 # Azione a = Inserisci alunno
     if azione == "a":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                    INSERISCI NUOVO ALUNNO                     ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                    INSERISCI NUOVO ALUNNO                     "+Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         nome = input(Fore.BLUE + "✍️  Nome: " + Style.RESET_ALL)
         cognome = input(Fore.BLUE + "👉 Cognome: "+ Style.RESET_ALL)
         email = input(Fore.BLUE + "✌️  Email: " + Style.RESET_ALL)
+
+# Metodo validazione email
+        if not "@its.com" in email:
+            print(Fore.RED + "❌ Email non valida, inserire '@its.com'"+ Style.RESET_ALL)
+            continue
+
         matricola = genera_numero_matricola(alunni)
         print(Fore.BLUE + "📈 Matricola: "+ Style.RESET_ALL + f"{matricola}" )
 
@@ -193,16 +199,16 @@ while True:
 
         print(dizionario_senza_parentesi(alunni))
 
-        nome_modifica = input(Fore.BLUE + "👀 Che studente desidera modificare?\n" 
+        studente = input(Fore.BLUE + "👀 Che studente desidera modificare?\n" 
                               "(Inserisca esclusivamente il numero matricola del alunno)\n" + Style.RESET_ALL)
-        print(dizionario_senza_parentesi(alunni[nome_modifica]))
+        print(dizionario_senza_parentesi(alunni[studente]))
 
         info_modifica = input(Fore.BLUE + "ℹ️ Quale informazione desidera modificare?\n"+ Style.RESET_ALL).lower()
 
         if info_modifica == "nome":
             nuovo_nome = input(Fore.BLUE + "✍️ Inserisca il nuovo nome: "+ Style.RESET_ALL)
-            alunni[nome_modifica]["Nome"] = nuovo_nome
-            alunni[nome_modifica] ["Ultima modifica"] = timestamp()
+            alunni[studente]["Nome"] = nuovo_nome
+            alunni[studente] ["Ultima modifica"] = timestamp()
             print(Fore.GREEN + "✅ Nome modificato con successo" + Style.RESET_ALL)
 
             with open ("alunni.json", "w") as filejson:
@@ -210,8 +216,8 @@ while True:
 
         if info_modifica == "cognome":
             nuovo_cognome = input(Fore.BLUE + "👉 Inserisca il nuovo cognome: "+ Style.RESET_ALL)
-            alunni[nome_modifica]["Cognome"] = nuovo_cognome
-            alunni[nome_modifica] ["Ultima modifica"] = timestamp()
+            alunni[studente]["Cognome"] = nuovo_cognome
+            alunni[studente] ["Ultima modifica"] = timestamp()
             print(Fore.GREEN + "✅ Cognome modificato con successo" + Style.RESET_ALL)
 
             with open ("alunni.json", "w") as filejson:
@@ -219,8 +225,8 @@ while True:
 
         if info_modifica == "email":
             nuova_email = input(Fore.BLUE + "✌️ Inserisca la nuova email: " + Style.RESET_ALL)
-            alunni[nome_modifica]["Email"] = nuova_email
-            alunni[nome_modifica] ["Ultima modifica"] = timestamp()
+            alunni[studente]["Email"] = nuova_email
+            alunni[studente] ["Ultima modifica"] = timestamp()
             print(Fore.GREEN + "✅ Email modificato con successo" + Style.RESET_ALL)
 
             with open ("alunni.json", "w") as filejson:
@@ -232,22 +238,21 @@ while True:
         print("║                        ELIMINA  ALUNNI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        eliminare = input(Fore.BLUE + "🙅 Quale alunno desidera eliminare?\n"
+        studente = input(Fore.BLUE + "🙅 Quale alunno desidera eliminare?\n"
                           "(Inserisca esclusivamente il numero matricola del alunno)\n"+ Style.RESET_ALL)
         
         
 # Salvo gli alunni eliminati in un file backup JSON
-        alunni_eliminati[eliminare] = alunni[eliminare] 
+        alunni_eliminati[studente] = alunni[studente] 
         with open ("alunni_eliminati_backup.json", "w") as filejson:
-                #alunno_eliminato = {eliminare: alunni[eliminare]}
                 json.dump(alunni_eliminati, filejson, indent=4)
 
-        del alunni[eliminare]
+        del alunni[studente]
 
         with open ("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
 
-        print(Fore.GREEN + f"✅ Alunno" + Style.RESET_ALL, f"{eliminare}" + Fore.GREEN+ " eliminato correttamente!" + Style.RESET_ALL)
+        print(Fore.GREEN + f"✅ Alunno" + Style.RESET_ALL, f"{studente}" + Fore.GREEN+ " eliminato correttamente!" + Style.RESET_ALL)
         
     if azione == "e":
         print("╔═══════════════════════════════════════════════════════════════╗")
@@ -380,6 +385,7 @@ while True:
 
             print(Fore.BLUE + "\n💨 Progressione voti nel tempo:\n"+ Style.RESET_ALL)
             progressione = progressione_voti(studente)
+
 # Azione i = ranking alunni per media voti
     if azione == "i":
         print("╔═══════════════════════════════════════════════════════════════╗")
