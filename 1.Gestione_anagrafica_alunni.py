@@ -390,15 +390,22 @@ while True:
             print(f"    {posizione}\t\t{matricola}\t{nome} {cognome}\t\t{round(m, 2)}")
             posizione += 1
 
-
-
 # Azione j = report compiti non completati
     if azione == "j":
         print("╔═══════════════════════════════════════════════════════════════╗")
         print("║                     COMPITI NON COMPLETATI                    ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
+        compiti_non_completati = [
+            compito for compito in compiti.values()
+            if compito["Stato"] == "Assegnato"]
 
+        if not compiti_non_completati:
+            print("✅ Tutti i compiti sono stati completati")
+
+        else:
+            for compito in compiti_non_completati:
+                print(dizionario_senza_parentesi(compito))
 
 # Azione k = salvataggio backup
     if azione == "k":
@@ -497,7 +504,6 @@ while True:
     if azione == "m":
         continue
     
-
 # Azione n = esci
     if azione == "n":
         print("╔═══════════════════════════════════════════════════════════════╗")
