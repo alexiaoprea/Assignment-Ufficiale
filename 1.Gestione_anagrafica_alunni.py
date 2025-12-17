@@ -51,7 +51,7 @@ def dizionario_senza_parentesi(diz, livello=0):
             risultato += f"{indent}{chiave}:\n"
             risultato += dizionario_senza_parentesi(valore, livello + 1)
         else:
-            risultato += f"{indent}{chiave}: {valore}\n"
+            risultato += Fore.BLUE + f"{indent}{chiave}: " + Style.RESET_ALL +f"{valore}\n"
     return risultato
 
 def media_voti (matricola):
@@ -82,11 +82,13 @@ def progressione_voti(matricola):
     print("Voto\t\tTask\t\tData")
     print("-"* 48)
     for data, voto, task in compiti_crono:
-        print(f"{voto:4.1f}\t\t{task}\t\t{data[:16]}")
+        if voto > 5:
+            print(Fore.GREEN + f"{voto:4.1f}\t\t"f"{task}\t\t{data[:16]}"+ Style.RESET_ALL )
+        else:
+            print(Fore.RED + f"{voto:4.1f}\t\t"f"{task}\t\t{data[:16]}"+ Style.RESET_ALL)
+
 
     return 
-
-    return studenti_ordinati
 # Faccio partire un ciclo infinito, che si interrompe con n
 while True:
 # Sistema di persistenza dati:
@@ -104,6 +106,13 @@ while True:
             compiti = json.load(filejson)
     else:
         compiti = {}
+#Controllo se esiste un file JSON con la lista degli alunni eliminati per farne il backup 
+    if os.path.exists('alunni_eliminati_backup.json') and os.path.getsize('alunni_eliminati_backup.json') > 0:
+            with open ('alunni_eliminati_backup.json', "r") as filejson:
+                alunni_eliminati = json.load(filejson)
+
+    else:
+        alunni_eliminati= {}
 
 # Menù iniziale
     print(
@@ -127,7 +136,7 @@ while True:
     "╚═══════════════════════════════════════════════════════════════╝")
 
 # Chiedo al utente che comando vuole eseguire
-    azione = input("  🗿 Digiti un comando: ").lower()
+    azione = input(Fore.BLUE + "  🗿 Digiti un comando: "+ Style.RESET_ALL).lower()
 
     pulisci_schermo()
 
@@ -138,13 +147,13 @@ while True:
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         nome = input(Fore.BLUE + "✍️  Nome: " + Style.RESET_ALL)
-        cognome = input("👉 Cognome: ")
-        email = input(Fore.RED + "✌️  Email: " + Style.RESET_ALL)
+        cognome = input(Fore.BLUE + "👉 Cognome: "+ Style.RESET_ALL)
+        email = input(Fore.BLUE + "✌️  Email: " + Style.RESET_ALL)
         matricola = genera_numero_matricola(alunni)
-        print(Fore.GREEN +  f"📈 Matricola: {matricola}" + Style.RESET_ALL)
+        print(Fore.BLUE + "📈 Matricola: "+ Style.RESET_ALL + f"{matricola}" )
 
-        print(f"✅ Alunno '{nome} {cognome}' inserito con successo!")
-        print(f"📆 Data creazione: {timestamp()}")
+        print(Fore.GREEN + f"✅ Alunno" + Style.RESET_ALL , f"'{nome} {cognome}'" + Fore.GREEN + " inserito con successo!"+ Style.RESET_ALL )
+        print(Fore.BLUE + "📆 Data creazione: " + Style.RESET_ALL + f"{timestamp()}")
 
 # Creo un dizionario annidato con tutte le info degli alunni
         alunni[matricola] = {"Nome" : nome,
@@ -166,8 +175,8 @@ while True:
         print("║                       VISUALIZZA ALUNNI                       ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        domanda = input("🔎 Vuole visualizzare tutti gli alunni presenti nel registro o vuole visualizzarne uno in particolare?\n"
-                        "Digiti 'Tutti' per visualizzarli tutti o inserisca il numero matricola di un singolo studente\n")
+        domanda = input(Fore.BLUE + "🔎 Vuole visualizzare tutti gli alunni presenti nel registro o vuole visualizzarne uno in particolare?\n"
+                        "Digiti 'Tutti' per visualizzarli tutti o inserisca il numero matricola di un singolo studente\n" + Style.RESET_ALL)
         
         if domanda == "Tutti" or domanda == "tutti":
             print(dizionario_senza_parentesi(alunni))
@@ -184,32 +193,35 @@ while True:
 
         print(dizionario_senza_parentesi(alunni))
 
-        nome_modifica = input("👀 Che studente desidera modificare?\n" 
-                              "(Inserisca esclusivamente il numero matricola del alunno)\n")
+        nome_modifica = input(Fore.BLUE + "👀 Che studente desidera modificare?\n" 
+                              "(Inserisca esclusivamente il numero matricola del alunno)\n" + Style.RESET_ALL)
         print(dizionario_senza_parentesi(alunni[nome_modifica]))
 
-        info_modifica = input("ℹ️ Quale informazione desidera modificare?\n").lower()
+        info_modifica = input(Fore.BLUE + "ℹ️ Quale informazione desidera modificare?\n"+ Style.RESET_ALL).lower()
 
         if info_modifica == "nome":
-            nuovo_nome = input("✍️ Inserisca il nuovo nome: ")
+            nuovo_nome = input(Fore.BLUE + "✍️ Inserisca il nuovo nome: "+ Style.RESET_ALL)
             alunni[nome_modifica]["Nome"] = nuovo_nome
             alunni[nome_modifica] ["Ultima modifica"] = timestamp()
+            print(Fore.GREEN + "✅ Nome modificato con successo" + Style.RESET_ALL)
 
             with open ("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
 
         if info_modifica == "cognome":
-            nuovo_cognome = input("👉 Inserisca il nuovo cognome: ")
+            nuovo_cognome = input(Fore.BLUE + "👉 Inserisca il nuovo cognome: "+ Style.RESET_ALL)
             alunni[nome_modifica]["Cognome"] = nuovo_cognome
             alunni[nome_modifica] ["Ultima modifica"] = timestamp()
+            print(Fore.GREEN + "✅ Cognome modificato con successo" + Style.RESET_ALL)
 
             with open ("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
 
         if info_modifica == "email":
-            nuova_email = input("✌️ Inserisca la nuova email: ")
+            nuova_email = input(Fore.BLUE + "✌️ Inserisca la nuova email: " + Style.RESET_ALL)
             alunni[nome_modifica]["Email"] = nuova_email
             alunni[nome_modifica] ["Ultima modifica"] = timestamp()
+            print(Fore.GREEN + "✅ Email modificato con successo" + Style.RESET_ALL)
 
             with open ("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
@@ -220,30 +232,32 @@ while True:
         print("║                        ELIMINA  ALUNNI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        eliminare = input("🙅 Quale alunno desidera eliminare?\n"
-                          "(Inserisca esclusivamente il numero matricola del alunno)\n")
+        eliminare = input(Fore.BLUE + "🙅 Quale alunno desidera eliminare?\n"
+                          "(Inserisca esclusivamente il numero matricola del alunno)\n"+ Style.RESET_ALL)
+        
         
 # Salvo gli alunni eliminati in un file backup JSON
-        with open ("alunni_eliminati_backup.json", "a") as filejson:
-                alunno_eliminato = {eliminare: alunni[eliminare]}
-                json.dump(alunno_eliminato, filejson, indent=4)
+        alunni_eliminati[eliminare] = alunni[eliminare] 
+        with open ("alunni_eliminati_backup.json", "w") as filejson:
+                #alunno_eliminato = {eliminare: alunni[eliminare]}
+                json.dump(alunni_eliminati, filejson, indent=4)
 
         del alunni[eliminare]
 
         with open ("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
 
-        print(f"✅ Alunno {eliminare} eliminato correttamente!")
+        print(Fore.GREEN + f"✅ Alunno" + Style.RESET_ALL, f"{eliminare}" + Fore.GREEN+ " eliminato correttamente!" + Style.RESET_ALL)
         
     if azione == "e":
         print("╔═══════════════════════════════════════════════════════════════╗")
         print("║                        ASSEGNA COMPITI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        studente = input("🧑‍🏫 A che alunno desidera assegnare il compito?\n"
-                         "(Inserisca esclusivamente il numero matricola del alunno)\n")
+        studente = input(Fore.BLUE + "🧑 A che alunno desidera assegnare il compito?\n"
+                         "(Inserisca esclusivamente il numero matricola del alunno)\n" + Style.RESET_ALL)
         
-        descrizione = input("📑 Descrizione del compito:\n")
+        descrizione = input(Fore.BLUE + "📑 Descrizione del compito:\n"+ Style.RESET_ALL)
 
         task = genera_numero_task(compiti)
         
@@ -263,7 +277,7 @@ while True:
         with open ("alunni.json", "w") as filejson:
             json.dump(alunni, filejson, indent=4)
         
-        print(f"✅ {descrizione} assegnato con successo a {alunni[studente]["Nome"]} {alunni[studente]["Cognome"]}")
+        print(Fore.GREEN +f"✅ {descrizione}"" assegnato con successo a " f"{alunni[studente]["Nome"]} {alunni[studente]["Cognome"]}" + Style.RESET_ALL)
 
 # Azione f = Registra voti      
     if azione == "f":
@@ -271,28 +285,28 @@ while True:
         print("║                     REGISTRA  VALUTAZIONE                     ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        studente = input("👩‍🏫 Di che studente vuole registrare il voto?\n"
-                         "(Inserisca esclusivamente il numero matricola del alunno)\n")
+        studente = input(Fore.BLUE + "👩 Di che studente vuole registrare il voto?\n"
+                         "(Inserisca esclusivamente il numero matricola del alunno)\n"+ Style.RESET_ALL)
         
 # Controllo se 'studente' è all'interno del mio dizionario alunni       
         if studente not in alunni:
-            print("❌ Matricola insistente, inserire un numero Matricola valido")
+            print(Fore.RED + "❌ Matricola insistente, inserire un numero Matricola valido"+ Style.RESET_ALL)
         else:
 # Cerco se nel dizionario compiti c'è una chiave "Matricola" a cui corrisponde la mia strg studente
             cerca_studente = [compito for compito in compiti.values() if compito["Matricola"] == studente ]
 
 # Se c'è una corrispondenza quindi cerca_studente = True
-        if cerca_studente:
+            if cerca_studente:
 # Stampo ogni compito trovato
                 for compito in cerca_studente:
                     print(f"{dizionario_senza_parentesi(compito)}")
 
-                domanda = input ("📚 Di quale compito vuole registrare il voto?\n"
-                            "Inserisca esclusivamente il numero task del compito\n")
+                domanda = input (Fore.BLUE + "📚 Di quale compito vuole registrare il voto?\n"
+                            "Inserisca esclusivamente il numero task del compito\n"+ Style.RESET_ALL)
                     
                 print(dizionario_senza_parentesi(compiti[domanda]))
 
-                nuovo_voto = input("📊 Inserisca la valutazione:\n")
+                nuovo_voto = input(Fore.BLUE + "📊 Inserisca la valutazione:\n" + Style.RESET_ALL)
 
 # Salvo il nuovo voto nel dizionario e cambio lo stato da "assegnato" a "registrato"
 # Con l'aggiunta del voto il compito diventa "completato" e quindi i compiti assegnati diminuiscono di 1
@@ -308,10 +322,10 @@ while True:
                 with open ("alunni.json", "w") as filejson:
                     json.dump(alunni, filejson, indent=4)
                 
-                print(f"✅ Valutazione inserita con successo!")
+                print(Fore.GREEN + f"✅ Valutazione inserita con successo!"+ Style.RESET_ALL)
 
-        else: 
-            print("❌ Nessun compito trovato per questa Matricola!")
+            else: 
+                print(Fore.RED + "❌ Nessun compito trovato per questa Matricola!"+ Style.RESET_ALL)
 
 # Azione g = visualizza compiti
     if azione == "g":
@@ -319,11 +333,11 @@ while True:
         print("║                     VISUALIZZA COMPITI                        ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
         
-        studente = input("🙇‍♂️ Di che studente vuole visualizzare i compiti?\n"
-                         "(Inserisca esclusivamente il numero matricola del alunno)\n")
+        studente = input(Fore.BLUE + "🙇 Di che studente vuole visualizzare i compiti?\n"
+                         "(Inserisca esclusivamente il numero matricola del alunno)\n"+ Style.RESET_ALL)
         
         if studente not in alunni:
-            print("❌ Matricola insistente, inserire un numero Matricola valido")
+            print(Fore.RED + "❌ Matricola insistente, inserire un numero Matricola valido" + Style.RESET_ALL)
 
         else:
             cerca_studente = [compito for compito in compiti.values() if compito["Matricola"] == studente ]
@@ -332,7 +346,7 @@ while True:
                 for compito in cerca_studente:
                     print(f"{dizionario_senza_parentesi(compito)}")
             else: 
-                print("❌ Nessun compito trovato per questa Matricola!")
+                print(Fore.RED + "❌ Nessun compito trovato per questa Matricola!" + Style.RESET_ALL)
 
 # Azione h = Visualizza statistiche
     if azione == "h":
@@ -340,31 +354,31 @@ while True:
         print("║                   VISUALIZZA STATISTICHE                      ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        studente = input("🙍‍♀️ Di che studente vuole visualizzare le statistiche?\n"
-                         "(Inserisca esclusivamente il numero matricola del alunno)\n")
+        studente = input(Fore.BLUE + "🙍 Di che studente vuole visualizzare le statistiche?\n"
+                         "(Inserisca esclusivamente il numero matricola del alunno)\n" + Style.RESET_ALL)
         
         if studente not in alunni:
-            print("❌ Matricola insistente, inserire un numero Matricola valido")
+            print(Fore.RED + "❌ Matricola insistente, inserire un numero Matricola valido" + Style.RESET_ALL)
 
         else:
 # Gestione errore ZeroDivisionError
             try:
                 media = media_voti(studente)
-                print(f"📊 La media dei voti è: {media}")
+                print(Fore.BLUE + "\n📊 La media dei voti è: " + Style.RESET_ALL + f"{media}")
             except ZeroDivisionError:
-                print(f"⚠️ Nessun voto ancora registrato, impossibile calcolare la media")
+                print(Fore.YELLOW + "⚠️ Nessun voto ancora registrato, impossibile calcolare la media" + Style.RESET_ALL)
 
-            print(f"📖 Compiti assegnati: {alunni[studente]["Compiti assegnati"]}")
-            print(f"📄 Compiti completati: {alunni[studente]["Compiti completati"]}")
+            print(Fore.BLUE + "📖 Compiti assegnati: "+ Style.RESET_ALL + f"{alunni[studente]["Compiti assegnati"]}")
+            print(Fore.BLUE + "📄 Compiti completati: " + Style.RESET_ALL + f"{alunni[studente]["Compiti completati"]}")
 # Gestione errore ValueError
             try:
                 voto_max, voto_min = voto_max_min(studente)
-                print(f"📈 Il voto massimo è: {voto_max}")
-                print(f"📉 Il voto minimo è: {voto_min}")
+                print(Fore.BLUE + "📈 Il voto massimo è: " + Style.RESET_ALL + f"{voto_max}")
+                print(Fore.BLUE + "📉 Il voto minimo è: " + Style.RESET_ALL +f"{voto_min}")
             except ValueError:
-                print(f"⚠️ Nessun voto ancora registrato, impossibile calcolare voto massimo e voto minimo")
+                print(Fore.YELLOW + "⚠️ Nessun voto ancora registrato, impossibile calcolare voto massimo e voto minimo"+ Style.RESET_ALL)
 
-            print(f"😮‍💨 Progressione voti nel tempo:\n")
+            print(Fore.BLUE + "\n💨 Progressione voti nel tempo:\n"+ Style.RESET_ALL)
             progressione = progressione_voti(studente)
 # Azione i = ranking alunni per media voti
     if azione == "i":
@@ -381,14 +395,24 @@ while True:
             except ZeroDivisionError:
                 continue
         ranking.sort(key=lambda x: x[1], reverse=True)
-        print("Posizione\tMatricola\tNome Cognome\t\tMedia")
+        print(Fore.MAGENTA + "Posizione\tMatricola\tNome Cognome\t\tMedia" + Style.RESET_ALL)
         print("-" * 63)
         posizione = 1
         for matricola, m in ranking:
             nome = alunni[matricola]["Nome"]
             cognome = alunni[matricola]["Cognome"]
-            print(f"    {posizione}\t\t{matricola}\t{nome} {cognome}\t\t{round(m, 2)}")
-            posizione += 1
+            if posizione == 1:
+                print(f"   🥇{posizione}\t\t{matricola}\t{nome} {cognome}\t\t{round(m, 2)}")
+                posizione += 1
+            elif posizione == 2:
+                print(f"   🥈{posizione}\t\t{matricola}\t{nome} {cognome}\t\t{round(m, 2)}")
+                posizione += 1
+            elif posizione == 3:
+                print(f"   🥉{posizione}\t\t{matricola}\t{nome} {cognome}\t\t{round(m, 2)}")
+                posizione += 1
+            else:
+                print(f"     {posizione}\t\t{matricola}\t{nome} {cognome}\t\t{round(m, 2)}")
+                posizione += 1
 
 # Azione j = report compiti non completati
     if azione == "j":
@@ -401,7 +425,7 @@ while True:
             if compito["Stato"] == "Assegnato"]
 
         if not compiti_non_completati:
-            print("✅ Tutti i compiti sono stati completati")
+            print(Fore.GREEN + "✅ Tutti i compiti sono stati completati"+ Style.RESET_ALL)
 
         else:
             for compito in compiti_non_completati:
@@ -413,14 +437,14 @@ while True:
         print("║                       SALVATAGGIO BACKUP                      ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        domanda = input("🪄  Desideri fare il backup del file alunni, del file compiti o di entrambi?\n").lower()
+        domanda = input(Fore.BLUE + "🪄  Desideri fare il backup del file alunni, del file compiti o di entrambi?\n"+ Style.RESET_ALL).lower()
 
         if "alunni" in domanda:
 
 # Controllo se c'è una cartella nominata 'Salvataggi Backup', se non esiste la creo
             if not os.path.isdir("Salvataggi backup"):
                 os.makedirs("Salvataggi Backup")
-                print ("📁 Cartella 'Salvataggi Backup' creata con successo")
+                print (Fore.GREEN + "📁 Cartella 'Salvataggi Backup' creata con successo"+ Style.RESET_ALL)
                 
 # Creo il percorso dove andrò a inserire i salvataggi backup del file JSON
 # Nel nome del file verrà aggiunta anche la data in cui viene salvato il file       
@@ -429,26 +453,26 @@ while True:
             with open (percorso_backup_alunni, "w") as filejson:
                 json.dump(alunni, filejson, indent=4)  
 
-            print(f"🤗 'alunni_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
+            print(Fore.GREEN + f"🤗 'alunni_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'" + Style.RESET_ALL)
 
         if "compiti" in domanda:
 
             if not os.path.isdir("Salvataggi backup"):
                 os.makedirs("Salvataggi Backup")
-                print ("📁 Cartella 'Salvataggi Backup' creata con successo")
+                print (Fore.GREEN + "📁 Cartella 'Salvataggi Backup' creata con successo"+ Style.RESET_ALL)
 
             percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" )       
             
             with open (percorso_backup_compiti, "w") as filejson:
                 json.dump(compiti, filejson, indent=4)
 
-            print(f"🤗 'compiti_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'")
+            print(Fore.GREEN +  f"🤗 'compiti_backup_{timestamp()}.json'salvato con successo dentro la cartella 'Salvataggi Backup'"+ Style.RESET_ALL)
         
         if "entrambi" in domanda or "tutti" in domanda:
 
             if not os.path.isdir("Salvataggi backup"):
                 os.makedirs("Salvataggi Backup")
-                print ("📁 Cartella 'Salvataggi Backup' creata con successo")
+                print (Fore.GREEN + "📁 Cartella 'Salvataggi Backup' creata con successo"+ Style.RESET_ALL)
             
             percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
 
@@ -460,7 +484,7 @@ while True:
             with open (percorso_backup_compiti, "w") as filejson:
                 json.dump(compiti, filejson, indent=4)
             
-            print(f"🤗 'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'")
+            print(Fore.GREEN + f"🤗 'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'" + Style.RESET_ALL)
 
 # Azione l = carica dati  
     if azione == "l":
@@ -470,17 +494,17 @@ while True:
 
 # Controllo se esiste la cartella da cui caricare i dati
         if not os.path.isdir("Salvataggi backup"):
-            print("☹️ Non ci sono dati da caricare")
+            print(Fore.YELLOW + "☹️ Non ci sono dati da caricare"+ Style.RESET_ALL)
             continue
         
         if os.path.isdir("Salvataggi Backup"):
-            print("📁 File trovati nella cartella:\n")
+            print(Fore.BLUE + "📁 File trovati nella cartella:\n"+ Style.RESET_ALL)
 
 # Stampo i nomi dei file presenti nella cartella backup
             for file in os.listdir("Salvataggi Backup"):
-                print(f"☝️ File trovato: {file}")
+                print(Fore.GREEN + "☝️ File trovato: " + Style.RESET_ALL +f"{file}")
 
-        domanda = input("📃 Di quale file desideri caricare i dati?\n")
+        domanda = input(Fore.BLUE + "📃 Di quale file desideri caricare i dati?\n"+ Style.RESET_ALL)
 
         if domanda in os.listdir("Salvataggi Backup"):
             file_da_caricare = os.path.join("Salvataggi Backup", domanda)
@@ -492,13 +516,13 @@ while True:
             if "alunni" in domanda.lower():
                 with open ("alunni.json", "w") as filejson:
                     json.dump(dati_caricati, filejson, indent=4)
-                print(f"✅ Dati_dati_caricati caricati correttamente da: {domanda}")
+                print(Fore.GREEN + "✅ Dati_dati_caricati caricati correttamente da: "+ Style.RESET_ALL + f"{domanda}")
 
 # Se in 'domanda' è presente la dicitura 'compiti', carico il file e aggiorno il proprio dizionario
             if "compiti" in domanda.lower():
                 with open ("compiti.json", "w") as filejson:
                     json.dump(dati_caricati, filejson, indent=4)
-                print(f"✅ Dati caricati correttamente da: {domanda}")
+                print(Fore.GREEN +"✅ Dati caricati correttamente da: "+ Style.RESET_ALL+ f"{domanda}")
 
 # Azione m = visualizza menù
     if azione == "m":
@@ -510,7 +534,7 @@ while True:
         print("║                            ESCI                               ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        domanda = input("🪄 Desidera salvare i dati prima di uscire?\n").lower()
+        domanda = input(Fore.BLUE +"🪄 Desidera salvare i dati prima di uscire?\n"+ Style.RESET_ALL).lower()
 
         if domanda == "si":
             if not os.path.isdir("Salvataggi backup"):
@@ -526,12 +550,12 @@ while True:
             with open (percorso_backup_compiti, "w") as filejson:
                     json.dump(compiti, filejson, indent=4)
             
-            print(f"✅ 'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'")
-            print("👋 Grazie per aver usato il gestionale!")
+            print(Fore.GREEN + f"✅'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'"+ Style.RESET_ALL)
+            print(Fore.BLUE + "👋 Grazie per aver usato il gestionale!"+ Style.RESET_ALL)
             break
 
         if domanda == "no":
-            print("👋 Grazie per aver usato il gestionale!")
+            print(Fore.BLUE + "👋 Grazie per aver usato il gestionale!"+ Style.RESET_ALL)
             break
 
 

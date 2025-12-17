@@ -46,5 +46,37 @@
         "Stato": "Registrato",
         "Data assegnazione": "05-12-2025 15:38:46",
         "Voto": "9"
+    },
+    "TASK007": {
+        "ID": "TASK007",
+        "Descrizione": "Verifica Python",
+        "Matricola": "MAT2025004",
+        "Stato": "Registrato",
+        "Data assegnazione": "17-12-2025 19:59:58",
+        "Voto": "5"
+    },
+    "TASK008": {
+        "ID": "TASK008",
+        "Descrizione": "Verifica Java",
+        "Matricola": "MAT2025003",
+        "Stato": "Registrato",
+        "Data assegnazione": "17-12-2025 20:00:26",
+        "Voto": "3"
+    },
+    "TASK009": {
+        "ID": "TASK009",
+        "Descrizione": "Verifica Inglese",
+        "Matricola": "MAT2025002",
+        "Stato": "Registrato",
+        "Data assegnazione": "17-12-2025 20:01:35",
+        "Voto": "6"
+    },
+    "TASK010": {
+        "ID": "TASK010",
+        "Descrizione": "Verifica Italiano",
+        "Matricola": "MAT2025004",
+        "Stato": "Assegnato",
+        "Data assegnazione": "17-12-2025 20:02:16",
+        "Voto": "Nessun voto inserito"
     }
 }

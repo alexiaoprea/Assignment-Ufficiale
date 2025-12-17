@@ -16,7 +16,7 @@
         "Matricola": "MAT2025002",
         "Data creazione": "26-11-2025 15:30:28",
         "Compiti assegnati": 0,
-        "Compiti completati": 0
+        "Compiti completati": 1
     },
     "MAT2025003": {
         "Nome": "Marco",
@@ -26,7 +26,7 @@
         "Data creazione": "01-12-2025 23:28:04",
         "Ultima modifica": "01-12-2025 23:28:04",
         "Compiti assegnati": 0,
-        "Compiti completati": 0
+        "Compiti completati": 1
     },
     "MAT2025004": {
         "Nome": "Gio",
@@ -35,8 +35,8 @@
         "Matricola": "MAT2025004",
         "Data creazione": "03-12-2025 22:29:13",
         "Ultima modifica": "03-12-2025 22:29:13",
-        "Compiti assegnati": 0,
-        "Compiti completati": 0
+        "Compiti assegnati": 1,
+        "Compiti completati": 1
     },
     "MAT2025005": {
         "Nome": "Filippo",
