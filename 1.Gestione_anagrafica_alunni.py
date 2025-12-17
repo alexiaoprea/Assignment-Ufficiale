@@ -85,6 +85,8 @@ def progressione_voti(matricola):
         print(f"{voto:4.1f}\t\t{task}\t\t{data[:16]}")
 
     return 
+
+    return studenti_ordinati
 # Faccio partire un ciclo infinito, che si interrompe con n
 while True:
 # Sistema di persistenza dati:
@@ -137,9 +139,9 @@ while True:
 
         nome = input(Fore.BLUE + "✍️  Nome: " + Style.RESET_ALL)
         cognome = input("👉 Cognome: ")
-        email = input(Fore.BLUE + "✌️  Email: ")
+        email = input(Fore.RED + "✌️  Email: " + Style.RESET_ALL)
         matricola = genera_numero_matricola(alunni)
-        print(Fore.BLUE + f"📈 Matricola: {matricola}")
+        print(Fore.GREEN +  f"📈 Matricola: {matricola}" + Style.RESET_ALL)
 
         print(f"✅ Alunno '{nome} {cognome}' inserito con successo!")
         print(f"📆 Data creazione: {timestamp()}")
@@ -364,6 +366,39 @@ while True:
 
             print(f"😮‍💨 Progressione voti nel tempo:\n")
             progressione = progressione_voti(studente)
+# Azione i = ranking alunni per media voti
+    if azione == "i":
+        print("╔═══════════════════════════════════════════════════════════════╗")
+        print("║                   RANKING PER MEDIA VOTI                      ║")
+        print("╚═══════════════════════════════════════════════════════════════╝")
+
+        ranking = []
+
+        for matricola, dati in alunni.items():
+            try:
+                m = media_voti(matricola)
+                ranking.append((matricola,m))
+            except ZeroDivisionError:
+                continue
+        ranking.sort(key=lambda x: x[1], reverse=True)
+        print("Posizione\tMatricola\tNome Cognome\t\tMedia")
+        print("-" * 63)
+        posizione = 1
+        for matricola, m in ranking:
+            nome = alunni[matricola]["Nome"]
+            cognome = alunni[matricola]["Cognome"]
+            print(f"    {posizione}\t\t{matricola}\t{nome} {cognome}\t\t{round(m, 2)}")
+            posizione += 1
+
+
+
+# Azione j = report compiti non completati
+    if azione == "j":
+        print("╔═══════════════════════════════════════════════════════════════╗")
+        print("║                     COMPITI NON COMPLETATI                    ║")
+        print("╚═══════════════════════════════════════════════════════════════╝")
+
+
 
 # Azione k = salvataggio backup
     if azione == "k":
@@ -371,7 +406,7 @@ while True:
         print("║                       SALVATAGGIO BACKUP                      ║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
-        domanda = input("🪄 Desideri fare il backup del file alunni, del file compiti o di entrambi?\n").lower()
+        domanda = input("🪄  Desideri fare il backup del file alunni, del file compiti o di entrambi?\n").lower()
 
         if "alunni" in domanda:
 
