@@ -367,30 +367,24 @@ while True:
 
         studente = input(Fore.BLUE + "🙍 Di che studente vuole visualizzare le statistiche?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n" + Style.RESET_ALL)
-        
-        if studente not in alunni:
-            print(Fore.RED + "❌ Matricola insistente, inserire un numero Matricola valido" + Style.RESET_ALL)
+        try:
+                dati_studente = alunni[studente]
 
-        else:
-# Gestione errore ZeroDivisionError
-            try:
                 media = media_voti(studente)
-                print(Fore.BLUE + "\n📊 La media dei voti è: " + Style.RESET_ALL + f"{media}")
-            except ZeroDivisionError:
-                print(Fore.YELLOW + "⚠️ Nessun voto ancora registrato, impossibile calcolare la media" + Style.RESET_ALL)
-
-            print(Fore.BLUE + "📖 Compiti assegnati: "+ Style.RESET_ALL + f"{alunni[studente]["Compiti assegnati"]}")
-            print(Fore.BLUE + "📄 Compiti completati: " + Style.RESET_ALL + f"{alunni[studente]["Compiti completati"]}")
-# Gestione errore ValueError
-            try:
                 voto_max, voto_min = voto_max_min(studente)
+
+                print(Fore.BLUE+"\n📊 Statistiche della matricola: "+Style.RESET_ALL+f"{studente}")
+                print(Fore.BLUE + "\n🏫 La media dei voti è: " + Style.RESET_ALL + f"{media}")
+                print(Fore.BLUE + "📖 Compiti assegnati: "+ Style.RESET_ALL + f"{alunni[studente]["Compiti assegnati"]}")
+                print(Fore.BLUE + "📄 Compiti completati: " + Style.RESET_ALL + f"{alunni[studente]["Compiti completati"]}")
                 print(Fore.BLUE + "📈 Il voto massimo è: " + Style.RESET_ALL + f"{voto_max}")
                 print(Fore.BLUE + "📉 Il voto minimo è: " + Style.RESET_ALL +f"{voto_min}")
-            except ValueError:
-                print(Fore.YELLOW + "⚠️ Nessun voto ancora registrato, impossibile calcolare voto massimo e voto minimo"+ Style.RESET_ALL)
-
-            print(Fore.BLUE + "\n💨 Progressione voti nel tempo:\n"+ Style.RESET_ALL)
-            progressione = progressione_voti(studente)
+                print(Fore.BLUE + "\n💨 Progressione voti nel tempo:\n"+ Style.RESET_ALL)
+                progressione = progressione_voti(studente)
+        except KeyError:
+                print(Fore.RED+"❌ Matricola inesistente, inserire un numero matricola valido"+Style.RESET_ALL)
+        except(ZeroDivisionError, ValueError):
+                print(Fore.YELLOW + "⚠️ Nessun voto ancora registrato, impossibile calcolare le statistiche" + Style.RESET_ALL)
 
 # Azione i = ranking alunni per media voti
     if azione == "i":
@@ -569,11 +563,3 @@ while True:
         if domanda == "no":
             print(Fore.BLUE + "👋 Grazie per aver usato il gestionale!"+ Style.RESET_ALL)
             break
-
-
-
-
-
-
-
-        
