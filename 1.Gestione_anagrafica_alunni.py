@@ -107,8 +107,9 @@ while True:
     else:
         compiti = {}
 #Controllo se esiste un file JSON con la lista degli alunni eliminati per farne il backup 
-    if os.path.exists('alunni_eliminati_backup.json') and os.path.getsize('alunni_eliminati_backup.json') > 0:
-            with open ('alunni_eliminati_backup.json', "r") as filejson:
+    percorso_archivio = os.path.join('Archivio', 'alunni_eliminati_backup.json')
+    if os.path.exists(percorso_archivio) and os.path.getsize(percorso_archivio) > 0:
+            with open (percorso_archivio, "r") as filejson:
                 alunni_eliminati = json.load(filejson)
 
     else:
@@ -178,7 +179,7 @@ while True:
 # Azione b = Visualizza alunni
     if azione == "b":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                       VISUALIZZA ALUNNI                       ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                       VISUALIZZA ALUNNI                       "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         domanda = input(Fore.BLUE + "🔎 Vuole visualizzare tutti gli alunni presenti nel registro o vuole visualizzarne uno in particolare?\n"
@@ -194,7 +195,7 @@ while True:
 # Azione c = Modifica alunni
     if azione == "c":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                        MODIFICA  ALUNNI                       ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                        MODIFICA ALUNNI                        "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         print(dizionario_senza_parentesi(alunni))
@@ -229,23 +230,28 @@ while True:
             alunni[studente] ["Ultima modifica"] = timestamp()
             print(Fore.GREEN + "✅ Email modificato con successo" + Style.RESET_ALL)
 
-            with open ("alunni.json", "w") as filejson:
+            with open("alunni.json", "w") as filejson:
                 json.dump(alunni, filejson, indent=4)
 
 # Azione d = Elimina alunno
     if azione == "d":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                        ELIMINA  ALUNNI                        ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                        ELIMINA  ALUNNI                        "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         studente = input(Fore.BLUE + "🙅 Quale alunno desidera eliminare?\n"
                           "(Inserisca esclusivamente il numero matricola del alunno)\n"+ Style.RESET_ALL)
         
-        
+        alunni_eliminati[studente] = alunni[studente]
+
+        if not os.path.isdir("Archivio"):
+            os.makedirs("Archivio")
+            
+        percorso_alunni_eliminati = os.path.join("Archivio", "alunni_eliminati_backup.json")
+            
 # Salvo gli alunni eliminati in un file backup JSON
-        alunni_eliminati[studente] = alunni[studente] 
-        with open ("alunni_eliminati_backup.json", "w") as filejson:
-                json.dump(alunni_eliminati, filejson, indent=4)
+        with open (percorso_alunni_eliminati, "w") as filejson:
+            json.dump(alunni_eliminati, filejson, indent=4)
 
         del alunni[studente]
 
@@ -256,7 +262,7 @@ while True:
         
     if azione == "e":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                        ASSEGNA COMPITI                        ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                        ASSEGNA COMPITI                        "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         studente = input(Fore.BLUE + "🧑 A che alunno desidera assegnare il compito?\n"
@@ -287,7 +293,7 @@ while True:
 # Azione f = Registra voti      
     if azione == "f":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                     REGISTRA  VALUTAZIONE                     ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                     REGISTRA  VALUTAZIONE                     "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         studente = input(Fore.BLUE + "👩 Di che studente vuole registrare il voto?\n"
@@ -335,7 +341,7 @@ while True:
 # Azione g = visualizza compiti
     if azione == "g":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                     VISUALIZZA COMPITI                        ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                      VISUALIZZA  COMPITI                      "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
         
         studente = input(Fore.BLUE + "🙇 Di che studente vuole visualizzare i compiti?\n"
@@ -356,7 +362,7 @@ while True:
 # Azione h = Visualizza statistiche
     if azione == "h":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                   VISUALIZZA STATISTICHE                      ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                    VISUALIZZA  STATISTICHE                    "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         studente = input(Fore.BLUE + "🙍 Di che studente vuole visualizzare le statistiche?\n"
@@ -389,7 +395,7 @@ while True:
 # Azione i = ranking alunni per media voti
     if azione == "i":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                   RANKING PER MEDIA VOTI                      ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                    RANKING PER  MEDIA VOTI                    "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         ranking = []
@@ -423,7 +429,7 @@ while True:
 # Azione j = report compiti non completati
     if azione == "j":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                     COMPITI NON COMPLETATI                    ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                     COMPITI NON COMPLETATI                    "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         compiti_non_completati = [
@@ -440,7 +446,7 @@ while True:
 # Azione k = salvataggio backup
     if azione == "k":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                       SALVATAGGIO BACKUP                      ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                      SALVATAGGIO  BACKUP                      "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         domanda = input(Fore.BLUE + "🪄  Desideri fare il backup del file alunni, del file compiti o di entrambi?\n"+ Style.RESET_ALL).lower()
@@ -495,7 +501,7 @@ while True:
 # Azione l = carica dati  
     if azione == "l":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                          CARICA  DATI                         ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                          CARICA DATI                          "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
 # Controllo se esiste la cartella da cui caricare i dati
@@ -537,7 +543,7 @@ while True:
 # Azione n = esci
     if azione == "n":
         print("╔═══════════════════════════════════════════════════════════════╗")
-        print("║                            ESCI                               ║")
+        print("║"+Fore.LIGHTBLUE_EX+"                             ESCI                              "+ Style.RESET_ALL+"║")
         print("╚═══════════════════════════════════════════════════════════════╝")
 
         domanda = input(Fore.BLUE +"🪄 Desidera salvare i dati prima di uscire?\n"+ Style.RESET_ALL).lower()
