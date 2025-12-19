@@ -25,7 +25,6 @@ def pulisci_schermo():
     else:
         os.system("clear")
 
-
 def genera_numero_matricola (alunni):
     '''Serve a creare un numero matricola in modo progressivo'''
     numero_progressivo = len(alunni) + 1
