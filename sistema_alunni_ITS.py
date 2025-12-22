@@ -356,25 +356,21 @@ def visualizza_statistiche():
                          "(Inserisca esclusivamente il numero matricola del alunno)\n" + Style.RESET_ALL)
     controllo_studenti(studente, alunni)
     
-    try:
-        dati_studente = alunni[studente]
+    
+    dati_studente = alunni[studente]
 
-        media = media_voti(studente)
-        voto_max, voto_min = voto_max_min(studente)
+    media = media_voti(studente)
+    voto_max, voto_min = voto_max_min(studente)
 
-        print(Fore.BLUE+"\n📊 Statistiche della matricola: "+Style.RESET_ALL+f"{studente}")
-        print(Fore.BLUE + "\n🏫 La media dei voti è: " + Style.RESET_ALL + f"{media}")
-        print(Fore.BLUE + "📖 Compiti assegnati: "+ Style.RESET_ALL + f"{alunni[studente]["Compiti assegnati"]}")
-        print(Fore.BLUE + "📄 Compiti completati: " + Style.RESET_ALL + f"{alunni[studente]["Compiti completati"]}")
-        print(Fore.BLUE + "📈 Il voto massimo è: " + Style.RESET_ALL + f"{voto_max}")
-        print(Fore.BLUE + "📉 Il voto minimo è: " + Style.RESET_ALL +f"{voto_min}")
-        print(Fore.BLUE + "\n💨 Progressione voti nel tempo:\n"+ Style.RESET_ALL)
-        progressione = progressione_voti(studente)
-    except KeyError:
-        print(Fore.RED+"❌ Matricola inesistente, inserire un numero matricola valido"+Style.RESET_ALL)
-    except(ZeroDivisionError, ValueError):
-        print(Fore.YELLOW + "⚠️ Nessun voto ancora registrato, impossibile calcolare le statistiche" + Style.RESET_ALL)
-
+    print(Fore.BLUE+"\n📊 Statistiche della matricola: "+Style.RESET_ALL+f"{studente}")
+    print(Fore.BLUE + "\n🏫 La media dei voti è: " + Style.RESET_ALL + f"{media}")
+    print(Fore.BLUE + "📖 Compiti assegnati: "+ Style.RESET_ALL + f"{alunni[studente]["Compiti assegnati"]}")
+    print(Fore.BLUE + "📄 Compiti completati: " + Style.RESET_ALL + f"{alunni[studente]["Compiti completati"]}")
+    print(Fore.BLUE + "📈 Il voto massimo è: " + Style.RESET_ALL + f"{voto_max}")
+    print(Fore.BLUE + "📉 Il voto minimo è: " + Style.RESET_ALL +f"{voto_min}")
+    print(Fore.BLUE + "\n💨 Progressione voti nel tempo:\n"+ Style.RESET_ALL)
+    progressione = progressione_voti(studente)
+   
 def ranking_alunni():
     '''Ranking degli studenti in base alla loro media voti'''
     print(
@@ -513,13 +509,13 @@ def carica_dati():
 
 # Se in 'domanda' è presente la dicitura 'alunni', carico il file e aggiorno il proprio dizionario
         if "alunni" in domanda.lower():
-            with open ("alunni.json", "w") as filejson:
+            with open ("dati_alunni.json", "w") as filejson:
                 json.dump(dati_caricati, filejson, indent=4)
             print(Fore.GREEN + "✅ Dati_dati_caricati caricati correttamente da: "+ Style.RESET_ALL + f"{domanda}")
 
 # Se in 'domanda' è presente la dicitura 'compiti', carico il file e aggiorno il proprio dizionario
         if "compiti" in domanda.lower():
-            with open ("compiti.json", "w") as filejson:
+            with open ("dati_compiti.json", "w") as filejson:
                 json.dump(dati_caricati, filejson, indent=4)
             print(Fore.GREEN +"✅ Dati caricati correttamente da: "+ Style.RESET_ALL+ f"{domanda}")
 
