@@ -5,6 +5,17 @@ from colorama import init, Fore, Back, Style
 import builtins
 # per far funzionare la libreria colorama
 init()
+#Classe per gestire l'errore "Torna al menù"
+class TornaAlMenu(Exception): pass
+
+def input(prompt=""):
+    '''Quando viene inserita unicamente la lettera m in un qualsiasi input, torna al menù'''
+    risultato = builtins.input(prompt)
+
+    if risultato.lower()=="m":
+        raise TornaAlMenu
+    
+    return risultato
 def timestamp ():
    '''Serve a salvare la data e l'ora esatta'''
    now = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
@@ -120,6 +131,10 @@ def salva_dati (tipo):
         with open (percorso_alunni_eliminati, "w") as filejson:
             json.dump(alunni_eliminati, filejson, indent=4)
 
+def controllo_studenti(studente, alunni):
+    if studente not in alunni:
+        raise KeyError
+
 def mostra_menu():
     '''Stampa il menù iniziale'''
     print(
@@ -201,6 +216,8 @@ def modifica_alunni():
 
     studente = input(Fore.BLUE + "👀 Che studente desidera modificare?\n" 
                               "(Inserisca esclusivamente il numero matricola del alunno)\n" + Style.RESET_ALL)
+    
+    controllo_studenti(studente, alunni)
     print(dizionario_senza_parentesi(alunni[studente]))
 
     info_modifica = input(Fore.BLUE + "ℹ️ Quale informazione desidera modificare?\n"+ Style.RESET_ALL).lower()
@@ -239,7 +256,7 @@ def elimina_alunni():
     "╚═══════════════════════════════════════════════════════════════╝")
     studente = input(Fore.BLUE + "🙅 Quale alunno desidera eliminare?\n"
                           "(Inserisca esclusivamente il numero matricola del alunno)\n"+ Style.RESET_ALL)
-        
+    controllo_studenti(studente, alunni)  
     alunni_eliminati[studente] = alunni[studente]
 
     if not os.path.isdir("Archivio"):
@@ -259,7 +276,7 @@ def assegna_compiti():
         "╚═══════════════════════════════════════════════════════════════╝") 
     studente = input(Fore.BLUE + "🧑 A che alunno desidera assegnare il compito?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n" + Style.RESET_ALL)
-        
+    controllo_studenti(studente, alunni) 
     descrizione = input(Fore.BLUE + "📑 Descrizione del compito:\n"+ Style.RESET_ALL)
 
     task = genera_numero_task(compiti)
@@ -283,6 +300,7 @@ def registra_voti():
         "╚═══════════════════════════════════════════════════════════════╝")    
     studente = input(Fore.BLUE + "👩 Di che studente vuole registrare il voto?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n"+ Style.RESET_ALL)
+    controllo_studenti(studente, alunni)
     # Cerco se nel dizionario compiti c'è una chiave "Matricola" a cui corrisponde la mia strg studente
     cerca_studente = [compito for compito in compiti.values() if compito["Matricola"] == studente ]
     # Se c'è una corrispondenza quindi cerca_studente = True
@@ -292,8 +310,8 @@ def registra_voti():
             print(f"{dizionario_senza_parentesi(compito)}")
 
         domanda = input (Fore.BLUE + "📚 Di quale compito vuole registrare il voto?\n"
-                            "Inserisca esclusivamente il numero task del compito\n"+ Style.RESET_ALL)
-                    
+                            "Inserisca esclusivamente il numero task del compito\n"+ Style.RESET_ALL).strip().upper()
+        
         print(dizionario_senza_parentesi(compiti[domanda]))
 
         nuovo_voto = input(Fore.BLUE + "📊 Inserisca la valutazione:\n" + Style.RESET_ALL)
@@ -319,7 +337,7 @@ def visualizza_compiti():
     "╚═══════════════════════════════════════════════════════════════╝")
     studente = input(Fore.BLUE + "🙇 Di che studente vuole visualizzare i compiti?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n"+ Style.RESET_ALL)
-
+    controllo_studenti(studente, alunni)
     cerca_studente = [compito for compito in compiti.values() if compito["Matricola"] == studente ]
 
     if cerca_studente:
@@ -336,6 +354,8 @@ def visualizza_statistiche():
         "╚═══════════════════════════════════════════════════════════════╝") 
     studente = input(Fore.BLUE + "🙍 Di che studente vuole visualizzare le statistiche?\n"
                          "(Inserisca esclusivamente il numero matricola del alunno)\n" + Style.RESET_ALL)
+    controllo_studenti(studente, alunni)
+    
     try:
         dati_studente = alunni[studente]
 
@@ -413,42 +433,44 @@ def compiti_non_completati():
             for compito in compiti_non_completati:
                 print(dizionario_senza_parentesi(compito))
 
+def backup_dati(tipo):
+    '''Creazione percorsi per il salvataggio dati'''
+    if tipo == "alunni":
+        percorso_backup_alunni = os.path.join("Salvataggi Backup", f"alunni_backup_{timestamp()}.json")
+            
+        with open (percorso_backup_alunni, "w") as filejson:
+            json.dump(alunni, filejson, indent=4)  
+            
+        print(Fore.GREEN + f"🤗 'alunni_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'" + Style.RESET_ALL)
+    if tipo == "compiti":
+        percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" ) 
+            
+        with open (percorso_backup_compiti, "w") as filejson:
+            json.dump(compiti, filejson, indent=4)
+
+        print(Fore.GREEN +  f"🤗 'compiti_backup_{timestamp()}.json'salvato con successo dentro la cartella 'Salvataggi Backup'"+ Style.RESET_ALL)
+    if tipo == "tutti":
+        percorso_backup_alunni = os.path.join("Salvataggi Backup", f"alunni_backup_{timestamp()}.json")
+
+        with open (percorso_backup_alunni, "w") as filejson:
+            json.dump(alunni, filejson, indent=4)
+
+        percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" )       
+
+        with open (percorso_backup_compiti, "w") as filejson:
+            json.dump(compiti, filejson, indent=4)
+            
+            print(Fore.GREEN + f"🤗 'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'" + Style.RESET_ALL)
+   
+def crea_cartella():
+    '''Crea una cartella per i salvataggio Backup'''
+    if not os.path.isdir("Salvataggi Backup"):
+        os.makedirs("Salvataggi Backup")
+        print (Fore.GREEN + "📁 Cartella 'Salvataggi Backup' creata con successo"+ Style.RESET_ALL)
+
 def salvataggio_backup():
     '''Salvataggio Backup dei dati degli alunni e/o dei compiti'''
-    def crea_cartella():
-        '''Crea una cartella per i salvataggio Backup'''
-        if not os.path.isdir("Salvataggi backup"):
-            os.makedirs("Salvataggi Backup")
-            print (Fore.GREEN + "📁 Cartella 'Salvataggi Backup' creata con successo"+ Style.RESET_ALL)
-    def backup_dati(tipo):
-        '''Creazione percorsi per il salvataggio dati'''
-        if tipo == "alunni":
-            percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
             
-            with open (percorso_backup_alunni, "w") as filejson:
-                json.dump(alunni, filejson, indent=4)  
-            
-            print(Fore.GREEN + f"🤗 'alunni_backup_{timestamp()}.json' salvato con successo dentro la cartella 'Salvataggi Backup'" + Style.RESET_ALL)
-        if tipo == "compiti":
-            percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" ) 
-            
-            with open (percorso_backup_compiti, "w") as filejson:
-                json.dump(compiti, filejson, indent=4)
-
-            print(Fore.GREEN +  f"🤗 'compiti_backup_{timestamp()}.json'salvato con successo dentro la cartella 'Salvataggi Backup'"+ Style.RESET_ALL)
-        if tipo == "tutti":
-            percorso_backup_alunni = os.path.join("Salvataggi backup", f"alunni_backup_{timestamp()}.json")
-
-            with open (percorso_backup_alunni, "w") as filejson:
-                json.dump(alunni, filejson, indent=4)
-
-            percorso_backup_compiti = os.path.join("Salvataggi Backup",f"compiti_backup_{timestamp()}.json" )       
-
-            with open (percorso_backup_compiti, "w") as filejson:
-                json.dump(compiti, filejson, indent=4)
-            
-            print(Fore.GREEN + f"🤗 'alunni_backup_{timestamp()}' e 'compiti_backup_{timestamp()}.json' salvati con successo dentro la cartella 'Salvataggi Backup'" + Style.RESET_ALL)            
-
     print(
         "╔═══════════════════════════════════════════════════════════════╗\n"
         "║"+Fore.LIGHTBLUE_EX+"                      SALVATAGGIO  BACKUP                      "+ Style.RESET_ALL+"║\n"
@@ -535,43 +557,62 @@ def esci():
 
 def main():
     '''Programma di gestione alunni'''
-    persistenza_dati()
-    while True:
-        mostra_menu()
+    mostra_menu()
     # Chiedo al utente che comando vuole eseguire
-        azione = input(Fore.BLUE + "  🗿 Digiti un comando: "+ Style.RESET_ALL).lower()
-        pulisci_schermo()
+    azione = input(Fore.BLUE + "  🗿 Digiti un comando: "+ Style.RESET_ALL).lower()
+    pulisci_schermo()
 
-        if azione == "a": 
+    if azione == "a": 
             inserisci_alunno()
-        if azione == "b":
+    if azione == "b":
             visualizza_alunni()
-        if azione == "c":
+    if azione == "c":
             modifica_alunni()
-        if azione == "d":
+    if azione == "d":
             elimina_alunni()
-        if azione == "e":
+    if azione == "e":
             assegna_compiti()
-        if azione =="f":
+    if azione =="f":
             registra_voti()
-        if azione == "g":
+    if azione == "g":
             visualizza_compiti()
-        if azione == "h":
+    if azione == "h":
             visualizza_statistiche()
-        if azione == "i":
+    if azione == "i":
             ranking_alunni()
-        if azione == "j":
+    if azione == "j":
             compiti_non_completati()
-        if azione == "k":
+    if azione == "k":
             salvataggio_backup()
-        if azione == "l":
+    if azione == "l":
             carica_dati()
     
-        if azione =="n":
+    if azione =="n":
             esci()
 
 if __name__ == "__main__":
-    try:
-        main()
-    except KeyError:
-        print("Ciao")
+    persistenza_dati()
+    while True:
+        try:
+            main()
+
+        except TornaAlMenu:
+            pulisci_schermo()
+
+        except KeyError:
+            print(Fore.RED + "❌ Il dato da lei inserito non è valido, inserisca un dato valido"+ Style.RESET_ALL)
+        except(ZeroDivisionError, ValueError):
+            print(Fore.YELLOW + "⚠️ Nessun voto ancora registrato, impossibile calcolare le statistiche" + Style.RESET_ALL)
+        
+        except KeyboardInterrupt:
+            domanda = input(Fore.YELLOW+"\n⚠️ È stata rilevata un'interruzione da tastiera...\n"
+                        "Desidera uscire dal programma?(si/no)\n"+Style.RESET_ALL).lower()
+            if domanda == "si" or domanda == "":
+                crea_cartella()
+                backup_dati("tutti")
+                print(Fore.BLUE + "👋 Grazie per aver usato il gestionale!"+ Style.RESET_ALL)
+                break
+            if domanda == "no":
+                pulisci_schermo()
+                continue
+        

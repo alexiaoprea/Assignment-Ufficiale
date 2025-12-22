@@ -1,0 +1,18 @@
+{
+    "TASK001": {
+        "ID": "TASK001",
+        "Descrizione": "Verifica Python",
+        "Matricola": "MAT2025002",
+        "Stato": "Registrato",
+        "Data assegnazione": "21-12-2025 12:02:52",
+        "Voto": "10"
+    },
+    "TASK002": {
+        "ID": "TASK002",
+        "Descrizione": "Verifica Java",
+        "Matricola": "MAT2025004",
+        "Stato": "Assegnato",
+        "Data assegnazione": "22-12-2025 14:34:57",
+        "Voto": "Nessun voto inserito"
+    }
+}

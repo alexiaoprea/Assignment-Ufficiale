@@ -8,5 +8,35 @@
         "Ultima modifica": "27-11-2025 19:25:20",
         "Compiti assegnati": 0,
         "Compiti completati": 6
+    },
+    "MAT2025002": {
+        "Nome": "Alexia",
+        "Cognome": "Oprea",
+        "Email": "alexia.oprea@its.com",
+        "Matricola": "MAT2025002",
+        "Data creazione": "21-12-2025 11:59:33",
+        "Ultima modifica": "21-12-2025 11:59:33",
+        "Compiti assegnati": 0,
+        "Compiti completati": 1
+    },
+    "MAT2025004": {
+        "Nome": "Luigi",
+        "Cognome": "aa",
+        "Email": "aa@its.com",
+        "Matricola": "MAT2025004",
+        "Data creazione": "22-12-2025 14:33:50",
+        "Ultima modifica": "22-12-2025 14:34:44",
+        "Compiti assegnati": 1,
+        "Compiti completati": 0
+    },
+    "MAT2025005": {
+        "Nome": "bb",
+        "Cognome": "bb",
+        "Email": "bb@its.com",
+        "Matricola": "MAT2025005",
+        "Data creazione": "22-12-2025 14:34:23",
+        "Ultima modifica": "22-12-2025 14:34:23",
+        "Compiti assegnati": 0,
+        "Compiti completati": 0
     }
 }
